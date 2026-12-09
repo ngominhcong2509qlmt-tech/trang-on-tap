@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Study Notes</title>
+<style>
+  :root {
+    --primary: #3f8a18;
+    --primary-hover: #337212;
+    --primary-soft: #eef7e8;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --ok-text: #065f46;
+    --bad-bg: #fef2f2;
+    --bad-border: #ef4444;
+    --bad-text: #991b1b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #ffffff; border-bottom: 1px solid var(--border);
+    padding: 10px 14px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .brand { font-weight: 700; font-size: 15px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .stats { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  select, button {
+    font-family: inherit; font-size: 13px; border-radius: 8px;
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  button:hover { background: #f8fafc; }
+  button.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+  button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+  button.btn-primary:hover { background: var(--primary-hover); }
+  button.btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+  .container { max-width: 820px; margin: 16px auto 48px; padding: 0 12px; }
+  .q-nav {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    background: var(--card); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .q-dot {
+    width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font-weight: 600; font-size: 13px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .q-dot.current { border-color: #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.18); font-weight: 700; }
+  .q-dot.answered-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .q-dot.answered-bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .q-meta {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--border);
+    padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .mini-toggles { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-btn { padding: 3px 8px; font-size: 11.5px; border-radius: 99px; }
+  .mini-btn.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; font-weight: 600; }
+
+  .q-text { font-size: 1.05em; white-space: pre-line; margin-bottom: 10px; }
+  .vi-box {
+    margin-top: 8px; padding: 9px 12px; background: #f8fafc;
+    border-left: 3.5px solid var(--primary); border-radius: 6px;
+    color: #334155; font-size: 0.94em; white-space: pre-line;
+  }
+  .hidden { display: none !important; }
+  ruby rt { font-size: 0.62em; color: #64748b; font-weight: 400; }
+  .no-furi rt { display: none; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .opt-card {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 14px; border: 1.5px solid var(--border);
+    border-radius: 11px; background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .opt-card:hover { border-color: #94a3b8; background: #f8fafc; }
+  .opt-card.opt-correct { border-color: var(--ok-border); background: var(--ok-bg); }
+  .opt-card.opt-wrong { border-color: var(--bad-border); background: var(--bad-bg); }
+  .opt-num {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid #334155; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 14px; margin-top: 2px;
+  }
+  .opt-body { flex: 1; }
+  .opt-vi { margin-top: 5px; font-size: 0.9em; color: #475569; }
+
+  .quick-bar {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin: 18px 0 8px;
+  }
+  .quick-num {
+    min-width: 64px; height: 44px; font-size: 17px; font-weight: 700;
+    background: var(--primary); color: #fff; border: none; border-radius: 8px;
+  }
+  .quick-num:hover { background: var(--primary-hover); }
+  .quick-num.picked { opacity: 0.65; outline: 2px solid #0f172a; }
+
+  .result-banner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 18px; border-radius: 12px; margin-bottom: 14px;
+    background: #f1f5f9; border: 1.5px solid var(--border);
+  }
+  .result-badge {
+    width: 66px; border-radius: 8px; overflow: hidden; background: #fff;
+    text-align: center; border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .result-badge-top { background: var(--primary); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 0; }
+  .result-symbol { font-size: 34px; font-weight: 800; line-height: 1.25; padding: 2px 0; }
+  .sym-ok { color: #10b981; }
+  .sym-bad { color: #ef4444; }
+
+  .exp-section-title {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; border: 1.8px solid #1e293b;
+    font-weight: 700; font-size: 13px; margin-bottom: 10px;
+  }
+  .exp-item { margin-top: 14px; }
+  .exp-item-head {
+    border-left: 5px solid var(--primary); border-bottom: 1px solid #cbd5e1;
+    padding: 4px 10px; font-weight: 700; font-size: 0.95em; margin-bottom: 6px;
+    background: #f8fafc;
+  }
+  .exp-mark { font-weight: 800; font-size: 1.1em; margin-right: 6px; }
+
+  .bottom-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+  .next-btn {
+    flex: 1; max-width: 280px; margin: 0 auto; padding: 11px 18px;
+    border: 2px solid var(--primary); color: var(--primary); background: #fff;
+    font-weight: 700; font-size: 15px; border-radius: 8px;
+  }
+  .next-btn:hover { background: var(--primary-soft); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 14px;
+  }
+  .modal {
+    background: #fff; width: 100%; max-width: 680px; max-height: 90vh;
+    overflow-y: auto; border-radius: 14px; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+  .modal h3 { margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 13.5px;
+  }
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .status-pill { font-size: 11.5px; padding: 3px 8px; border-radius: 99px; background: #f1f5f9; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="brand">
+      <span id="appTitle">Study Notes</span>
+      <span id="dataSourceBadge" class="status-pill">Đang tải...</span>
+    </div>
+    <div class="stats" id="statsLine">Đã làm: 0/0 • Đúng: 0 (0%)</div>
+  </div>
+  <div class="toolbar">
+    <select id="subjectFilter" onchange="onFilterChange()"></select>
+    <button id="btnGlobalFuri" class="active" onclick="toggleGlobalFuri()">ふり</button>
+    <button id="btnGlobalVi" onclick="toggleGlobalVi()">VI</button>
+    <button onclick="changeFont(-1)">A-</button>
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="resetProgress()">Làm lại</button>
+    <button id="btnAuth" onclick="openAuthModal()">Đăng nhập</button>
+    <button id="btnAdmin" class="btn-primary hidden" onclick="openAdminModal()">Quản trị</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="q-nav" id="qNav"></div>
+  <div id="questionArea"></div>
+  <div id="resultArea"></div>
+  <div class="bottom-nav">
+    <button onclick="goStep(-1)">← Câu trước</button>
+    <button class="next-btn" onclick="goStep(1)">次の問題へ (Câu tiếp)</button>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal-backdrop hidden">
+  <div class="modal" style="max-width:380px;">
+    <h3><span>Đăng nhập nội bộ</span><button onclick="closeModal('authModal')">✕</button></h3>
+    <div class="form-group"><label>Tài khoản</label><input id="loginUser" value="admin"></div>
+    <div class="form-group"><label>Mật khẩu</label><input id="loginPass" type="password" placeholder="Mặc định: 1234"></div>
+    <div id="loginMsg" style="color:#b91c1c;font-size:13px;margin-bottom:8px;"></div>
+    <button class="btn-primary" style="width:100%;padding:9px;" onclick="doLogin()">Đăng nhập</button>
+    <p style="font-size:12px;color:#64748b;margin-top:10px;">Không kết nối Gmail hay Google Drive. Tài khoản quản trị mặc định: <b>admin</b> / <b>1234</b>.</p>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3><span>Quản trị kho đề</span><button onclick="closeModal('adminModal')">✕</button></h3>
+    <div class="tabs">
+      <button class="active" id="tabBtn1" onclick="switchAdminTab(1)">1. Gộp / Sao lưu JSON</button>
+      <button id="tabBtn2" onclick="switchAdminTab(2)">2. Danh sách câu hỏi</button>
+      <button id="tabBtn3" onclick="switchAdminTab(3)">3. Tài khoản &amp; Đổi mật khẩu</button>
+    </div>
+
+    <div id="adminTab1">
+      <p style="font-size:13px;color:#475569;margin-top:0;">
+        Nếu bạn đang dùng link cố định (GitHub Pages), chỉ cần cập nhật file <b>data.json</b> trên GitHub là web tự cập nhật.<br>
+        Ngoài ra bạn có thể dán thêm mã JSON vào ô dưới để gộp tạm trên máy này hoặc xuất file <b>data.json</b> mới.
+      </p>
+      <div class="form-group">
+        <label>Dán mảng JSON câu hỏi mới để gộp vào kho hiện tại:</label>
+        <textarea id="jsonPaste" rows="6" placeholder='[{"id":"...", "subject":"...", ...}]'></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn-primary" onclick="mergePastedJson()">Gộp thêm câu hỏi</button>
+        <button onclick="exportDataJson()">Tải về file data.json</button>
+        <button class="btn-danger" onclick="clearLocalOverrides()">Khôi phục theo data.json gốc</button>
+      </div>
+      <div id="jsonMsg" style="font-size:13px;color:#065f46;"></div>
+    </div>
+
+    <div id="adminTab2" class="hidden">
+      <div id="adminQList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <div id="adminTab3" class="hidden">
+      <div class="form-group"><label>Mật khẩu mới cho admin</label><input id="newAdminPass" type="password" placeholder="Nhập mật khẩu mới"></div>
+      <div class="form-group"><label>Tiêu đề trang (tab trình duyệt)</label><input id="newTabTitle" value="Study Notes"></div>
+      <button class="btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+      <button class="btn-danger" style="margin-left:8px;" onclick="doLogout()">Đăng xuất</button>
+      <div id="settingsMsg" style="font-size:13px;color:#065f46;margin-top:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EMBEDDED_FALLBACK = [{"id": "kansekou_2026_q1", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問1（一般基礎・電気・建築 問1）", "questionJa": "北緯(ほくい)35度(ど)の地点(ちてん)の夏至(げし)の日(ひ)における、終日(しゅうじつ)の直達日射量(ちょくたつにっしゃりょう)の最(もっと)も大(おお)きいものとして、適当(てきとう)なものはどれか。\nただし、終日快晴(しゅうじつかいせい)とし、日射(にっしゃ)を遮(さえぎ)る要素(ようそ)はないものとする。\nなお、北緯(ほくい)35度線(どせん)が通(とお)る都市(とし)としては、京都市(きょうとし)、南房総市(みなみぼうそうし)等(など)がある。", "questionVi": "Tại địa điểm vĩ độ 35° Bắc vào ngày Hạ chí, bề mặt nào có tổng lượng bức xạ mặt trời trực tiếp cả ngày lớn nhất? Giả sử cả ngày trời quang mây và không có vật cản che nắng. (Các thành phố nằm trên vĩ tuyến 35° Bắc có Kyoto, Minamiboso...).", "svg": "", "options": [{"ja": "南向(みなみむ)き鉛直面(えんちょくめん)", "vi": "Mặt đứng hướng Nam"}, {"ja": "東向(ひがしむ)き鉛直面(えんちょくめん)", "vi": "Mặt đứng hướng Đông"}, {"ja": "北東向(ほくとうむ)き鉛直面(えんちょくめん)", "vi": "Mặt đứng hướng Đông Bắc"}, {"ja": "北向(きたむ)き鉛直面(えんちょくめん)", "vi": "Mặt đứng hướng Bắc"}], "correctIndex": 1, "explanationSummaryJa": "夏至(げし)の終日(しゅうじつ)の直達日射量(ちょくたつにっしゃりょう)に関(かん)する問題(もんだい)です。\n夏至(げし)は日中(にっちゅう)の太陽高度(たいようこうど)が最大(さいだい)のため、水平面(すいへいめん)において直達日射量(ちょくたつにっしゃりょう)が多(おお)いです。\n冬至(とうじ)は日中(にっちゅう)の太陽高度(たいようこうど)が最小(さいしょう)のため、南向(みなみむ)き鉛直面(えんちょくめん)において直達日射量(ちょくたつにっしゃりょう)が多(おお)いです。\nまた、北向(きたむ)きはいずれの条件(じょうけん)においても直達日射(ちょくたつにっしゃ)を受(う)けにくいです。\n【用語(ようご)の補足(ほそく)】鉛直面(えんちょくめん)：重力(じゅうりょく)の向(む)きを含(ふく)む平面(へいめん) ／ 水平面(すいへいめん)：重力(じゅうりょく)の向(む)きと直角(ちょっかく)な平面(へいめん)。", "explanationSummaryVi": "Đây là câu hỏi về lượng bức xạ mặt trời trực tiếp cả ngày vào ngày Hạ chí.\n• Ngày Hạ chí: Góc cao mặt trời ban ngày lớn nhất nên mặt phẳng ngang nhận lượng bức xạ trực tiếp lớn nhất; trong các mặt đứng thì mặt Đông/Tây nhận nhiều hơn mặt Nam.\n• Ngày Đông chí: Góc cao mặt trời thấp nhất nên mặt đứng hướng Nam nhận nhiều nhất.\n• Hướng Bắc khó nhận bức xạ trực tiếp trong mọi điều kiện.\n[Bổ sung thuật ngữ] Mặt đứng (鉛直面): mặt phẳng chứa phương trọng lực. Mặt ngang (水平面): mặt phẳng vuông góc với phương trọng lực.", "explanationDetails": [{"title": "選択肢2. 東向き鉛直面", "mark": "○", "ja": "日(ひ)の出(で)は入射角(にゅうしゃかく)が小(ちい)さいため、東向(ひがしむ)き鉛直面(えんちょくめん)が受(う)ける日射量(にっしゃりょう)は多(おお)くなります。そのため、東西(とうざい)の鉛直面(えんちょくめん)は終日(しゅうじつ)の直達日射量(ちょくたつにっしゃりょう)が多(おお)いです。", "vi": "ĐÚNG. Lúc mặt trời mọc góc tới nhỏ nên mặt đứng hướng Đông nhận được lượng bức xạ rất lớn. Vì vậy vào ngày Hạ chí, mặt đứng hướng Đông (và Tây) có tổng bức xạ trực tiếp cả ngày lớn hơn mặt Nam, Đông Bắc và Bắc."}]}, {"id": "kansekou_2026_q2", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問2（一般基礎・電気・建築 問2）", "questionJa": "水平(すいへい)な円管(えんかん)の直管部(ちょっかんぶ)を流体(りゅうたい)が流(なが)れている場合(ばあい)、「管摩擦係数(かんまさつけいすう)」、「管内径(かんないけい)」及(およ)び「平均流速(へいきんりゅうそく)」の組合(くみあわ)せのうち、単位長(たんいなが)さ当(あ)たりの圧力損失(あつりょくそんしつ)が最(もっと)も大(おお)きいものとして、適当(てきとう)なものはどれか。\nただし、他(ほか)の条件(じょうけん)は同(おな)じとし、圧力損失(あつりょくそんしつ)はダルシー・ワイスバッハの式(しき)によるものとする。", "questionVi": "Khi chất lưu chảy qua đoạn ống tròn thẳng nằm ngang, trong các tổ hợp \"Hệ số ma sát ống\", \"Đường kính trong ống\" và \"Vận tốc dòng trung bình\" dưới đây, tổ hợp nào cho tổn thất áp suất trên mỗi đơn vị chiều dài lớn nhất? Giả sử các điều kiện khác giống nhau và tính theo công thức Darcy–Weisbach.", "svg": "", "options": [{"ja": "管摩擦係数(かんまさつけいすう)：0.02　管内径(かんないけい)(mm)：200　平均流速(へいきんりゅうそく)(m/s)：1.0", "vi": "λ = 0.02 | d = 200 mm | v = 1.0 m/s"}, {"ja": "管摩擦係数(かんまさつけいすう)：0.02　管内径(かんないけい)(mm)：300　平均流速(へいきんりゅうそく)(m/s)：1.5", "vi": "λ = 0.02 | d = 300 mm | v = 1.5 m/s"}, {"ja": "管摩擦係数(かんまさつけいすう)：0.03　管内径(かんないけい)(mm)：200　平均流速(へいきんりゅうそく)(m/s)：1.5", "vi": "λ = 0.03 | d = 200 mm | v = 1.5 m/s"}, {"ja": "管摩擦係数(かんまさつけいすう)：0.03　管内径(かんないけい)(mm)：300　平均流速(へいきんりゅうそく)(m/s)：1.0", "vi": "λ = 0.03 | d = 300 mm | v = 1.0 m/s"}], "correctIndex": 2, "explanationSummaryJa": "ダルシー・ワイスバッハの式(しき)：ΔP = λ・(ℓ/d)・(ρv²/2) = λ・(v²/d)・(ℓ・ρ/2)\nここで ℓ・ρ/2 は定数(ていすう)なので、λ・(v²/d) が最大(さいだい)になるものを選択(せんたく)します。\n（λ：管摩擦係数(かんまさつけいすう)、ℓ：管(かん)の長(なが)さ、d：管内径(かんないけい)、ρ：流体(りゅうたい)の密度(みつど)、v：平均流速(へいきんりゅうそく)）", "explanationSummaryVi": "Theo công thức Darcy–Weisbach: ΔP = λ·(ℓ/d)·(ρv²/2). Vì các điều kiện khác (ℓ, ρ) giống nhau, ta chỉ cần tìm tổ hợp có giá trị λ·(v²/d) lớn nhất (tức λ lớn, v lớn, d nhỏ).", "explanationDetails": [{"title": "選択肢1. λ:0.02 / d:200 / v:1.0", "mark": "×", "ja": "λ・(v²/d) = 0.02 × (1.0² / 200) = 0.000100（最大(さいだい)ではないため誤(あやま)り）", "vi": "SAI. 0.02 × (1.0² / 200) = 0.000100 (không lớn nhất)."}, {"title": "選択肢2. λ:0.02 / d:300 / v:1.5", "mark": "×", "ja": "λ・(v²/d) = 0.02 × (1.5² / 300) = 0.000150（最大(さいだい)ではないため誤(あやま)り）", "vi": "SAI. 0.02 × (2.25 / 300) = 0.000150."}, {"title": "選択肢3. λ:0.03 / d:200 / v:1.5", "mark": "○", "ja": "λ・(v²/d) = 0.03 × (1.5² / 200) = 0.0003375（最(もっと)も大(おお)きいため正解(せいかい)）", "vi": "ĐÚNG. 0.03 × (2.25 / 200) = 0.0003375 — lớn nhất trong 4 đáp án."}, {"title": "選択肢4. λ:0.03 / d:300 / v:1.0", "mark": "×", "ja": "λ・(v²/d) = 0.03 × (1.0² / 300) = 0.000100（最大(さいだい)ではないため誤(あやま)り）", "vi": "SAI. 0.03 × (1.0 / 300) = 0.000100."}]}, {"id": "kansekou_2026_q3", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問3（一般基礎・電気・建築 問3）", "questionJa": "下図(かず)に示(しめ)す水平(すいへい)な円管内(えんかんない)を空気(くうき)が流(なが)れている場合(ばあい)、断面(だんめん)Bにおける風速(ふうそく)として、適当(てきとう)なものはどれか。\nただし、断面(だんめん)Aにおける管(かん)の内径(ないけい)は200mm、風速(ふうそく)は2m/s、断面(だんめん)Bにおける管(かん)の内径(ないけい)は100mmとし、空気(くうき)は非圧縮性(ひあっしゅくせい)かつ等温(とうおん)で、それぞれの断面内(だんめんない)での各部(かくぶ)の風速(ふうそく)は等(ひと)しいものとする。", "questionVi": "Khi không khí chảy trong ống tròn nằm ngang như hình dưới, vận tốc gió tại mặt cắt B là bao nhiêu? Biết mặt cắt A có đường kính trong 200mm, vận tốc gió 2m/s; mặt cắt B có đường kính trong 100mm; không khí không nén được, đẳng nhiệt và vận tốc đồng đều trên mỗi mặt cắt.", "svg": "<svg viewBox=\"0 0 460 155\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"20\" y1=\"80\" x2=\"440\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"6,4,1.5,4\"/>\n  <line x1=\"75\" y1=\"30\" x2=\"365\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"75\" y1=\"130\" x2=\"365\" y2=\"104\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <path d=\"M 135 35.4 A 18 44.6 0 0 0 135 124.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <path d=\"M 135 35.4 A 18 44.6 0 0 1 135 124.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <path d=\"M 305 50.6 A 12 29.4 0 0 0 305 109.4\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <path d=\"M 305 50.6 A 12 29.4 0 0 1 305 109.4\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <polygon points=\"32,76 48,76 48,71 58,80 48,89 48,84 32,84\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"392,76 408,76 408,71 418,80 408,89 408,84 392,84\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"135\" y=\"16\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">だんめん<\/text>\n  <text x=\"135\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">断面 A<\/text>\n  <text x=\"135\" y=\"145\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">dA = 200mm, VA = 2m/s<\/text>\n  <text x=\"305\" y=\"33\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">だんめん<\/text>\n  <text x=\"305\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">断面 B<\/text>\n  <text x=\"305\" y=\"128\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">dB = 100mm, VB = ?<\/text>\n<\/svg>", "options": [{"ja": "1m/s", "vi": "1 m/s"}, {"ja": "2m/s", "vi": "2 m/s"}, {"ja": "4m/s", "vi": "4 m/s"}, {"ja": "8m/s", "vi": "8 m/s"}], "correctIndex": 3, "explanationSummaryJa": "流体(りゅうたい)の連続(れんぞく)の式(しき)に関(かん)する問題(もんだい)です。\n非圧縮性(ひあっしゅくせい)の流体(りゅうたい)が管内(かんない)を流(なが)れるとき、どの位置(いち)でも流量(りゅうりょう)は一定(いってい)です。\nQ = A × VA = B × VB = 一定(いってい)\n円管(えんかん)の断面積(だんめんせき)は内径(ないけい)の2乗(じょう)に比例(ひれい)するため、dA² × VA = dB² × VB が成(な)り立(た)ちます。", "explanationSummaryVi": "Đây là bài toán về phương trình liên tục của chất lưu. Lưu lượng Q tại mọi mặt cắt là không đổi: Q = A·VA = B·VB. Vì diện tích tiết diện ống tròn tỷ lệ với bình phương đường kính (πd²/4), ta có: dA² × VA = dB² × VB.", "explanationDetails": [{"title": "選択肢4. 8m/s", "mark": "○", "ja": "200² × 2 = 100² × VB より、40000 × 2 = 10000 × VB → VB = 8 m/s となります。", "vi": "ĐÚNG. Thay số: 200² × 2 = 100² × VB ⇒ VB = 2 × (200/100)² = 2 × 4 = 8 m/s. (Đường kính giảm một nửa thì diện tích giảm 4 lần, nên vận tốc tăng 4 lần)."}]}, {"id": "kansekou_2026_q4", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問4（一般基礎・電気・建築 問4）", "questionJa": "流体(りゅうたい)に関(かん)する記述(きじゅつ)のうち、適当(てきとう)でないものはどれか。", "questionVi": "Trong các phát biểu sau về chất lưu, phát biểu nào KHÔNG đúng?", "svg": "", "options": [{"ja": "ベルヌーイの定理(ていり)は、流体(りゅうたい)の持(も)っている運動(うんどう)エネルギー、重力(じゅうりょく)による位置(いち)エネルギー及(およ)び圧力(あつりょく)によるエネルギーの総和(そうわ)が流線(りゅうせん)に沿(そ)って一定(いってい)に保(たも)たれることを示(しめ)している。", "vi": "Định lý Bernoulli cho thấy tổng động năng, thế năng trọng trường và năng lượng áp suất của chất lưu được bảo toàn không đổi dọc theo đường dòng."}, {"ja": "レイノルズ数(すう)は、慣性力(かんせいりょく)と粘性力(ねんせいりょく)の比(ひ)で表(あらわ)される無次元数(むじげんすう)であり、層流(そうりゅう)と乱流(らんりゅう)の判定(はんてい)の目安(めやす)となる。", "vi": "Số Reynolds là đại lượng không thứ nguyên biểu thị tỷ số giữa lực quán tính và lực nhớt, dùng làm tiêu chuẩn phân biệt dòng chảy tầng và dòng chảy rối."}, {"ja": "ポンプ及(およ)び配管系(はいかんけい)に外部(がいぶ)から強制的(きょうせいてき)な力(ちから)が与(あた)えられていないにもかかわらず、流体(りゅうたい)の流量(りゅうりょう)と圧力(あつりょく)が周期的(しゅうきてき)に変動(へんどう)する現象(げんしょう)を、ウォーターハンマーという。", "vi": "Hiện tượng lưu lượng và áp suất chất lưu dao động tuần hoàn trong hệ thống bơm và đường ống dù không có lực cưỡng bức từ bên ngoài gọi là Water Hammer (búa nước)."}, {"ja": "流動(りゅうどう)する液体(えきたい)が局部的(きょくぶてき)にその温度(おんど)での飽和蒸気圧(ほうわじょうきあつ)以下(いか)となり気泡(きほう)が発生(はっせい)する現象(げんしょう)を、キャビテーションという。", "vi": "Hiện tượng chất lỏng đang chảy bị giảm áp cục bộ xuống dưới áp suất hơi bão hòa ở nhiệt độ đó và sinh ra bọt khí gọi là Cavitation (xâm thực)."}], "correctIndex": 2, "explanationSummaryJa": "流体(りゅうたい)の基本法則(きほんほうそく)や異常現象(いじょうげんしょう)（ウォーターハンマー・サージング・キャビテーション）に関(かん)する問題(もんだい)です。", "explanationSummaryVi": "Câu hỏi kiểm tra các định luật cơ bản và hiện tượng bất thường trong đường ống chất lưu (Bernoulli, Reynolds, Water Hammer vs Surging, Cavitation).", "explanationDetails": [{"title": "選択肢1. ベルヌーイの定理", "mark": "○", "ja": "記載(きさい)の通(とお)りです。", "vi": "ĐÚNG như mô tả."}, {"title": "選択肢2. レイノルズ数", "mark": "○", "ja": "記載(きさい)の通(とお)りです。", "vi": "ĐÚNG như mô tả."}, {"title": "選択肢3. ウォーターハンマーとサージング", "mark": "×", "ja": "誤(あやま)りです。ウォーターハンマー（水撃作用(すいげきさよう)）は、流速(りゅうそく)の急激(きゅうげき)な変化(へんか)で管内圧力(かんないあつりょく)が変動(へんどう)して衝撃(しょうげき)が発生(はっせい)する現象(げんしょう)です。「外部(がいぶ)から力(ちから)が与(あた)えられていないにもかかわらず、流量(りゅうりょう)と圧力(あつりょく)が周期的(しゅうきてき)に変動(へんどう)する現象(げんしょう)」はサージングの説明(せつめい)です。", "vi": "SAI (Đây là đáp án cần chọn). Water Hammer (búa nước) là hiện tượng va đập áp suất khi vận tốc dòng chảy thay đổi đột ngột (như đóng van nhanh). Hiện tượng lưu lượng và áp suất dao động tuần hoàn dù không có lực cưỡng bức ngoài là Surging (サージング)."}, {"title": "選択肢4. キャビテーション", "mark": "○", "ja": "記載(きさい)の通(とお)りです。", "vi": "ĐÚNG như mô tả."}]}, {"id": "kansekou_2026_q5", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問5（一般基礎・電気・建築 問5）", "questionJa": "熱(ねつ)に関(かん)する記述(きじゅつ)のうち、適当(てきとう)でないものはどれか。", "questionVi": "Trong các phát biểu sau về nhiệt học, phát biểu nào KHÔNG đúng?", "svg": "", "options": [{"ja": "カルノーサイクルの熱効率(ねつこうりつ)は、高温熱源(こうおんねつげん)と低温熱源(ていおんねつげん)の温度比(おんどひ)の二乗(にじょう)に比例(ひれい)する。", "vi": "Hiệu suất nhiệt của chu trình Carnot tỷ lệ thuận với bình phương tỷ số nhiệt độ giữa nguồn nóng và nguồn lạnh."}, {"ja": "断熱状態(だんねつじょうたい)において不可逆変化(ふかぎゃくへんか)が生(しょう)じると、エントロピーは増加(ぞうか)する。", "vi": "Khi xảy ra quá trình bất thuận nghịch trong trạng thái đoạn nhiệt, entropy sẽ tăng lên."}, {"ja": "異(こと)なる2種類(しゅるい)の金属線(きんぞくせん)の両端同士(りょうたんどうし)を接合(せつごう)して作(つく)った回路(かいろ)において、直流電流(ちょくりゅうでんりゅう)を流(なが)すと、一方(いっぽう)の接合点(せつごうてん)の温度(おんど)が下(さ)がり、他方(たほう)の接合点(せつごうてん)の温度(おんど)が上(あ)がる。", "vi": "Trong mạch kín ghép từ hai đầu của 2 dây kim loại khác loại, khi cho dòng điện một chiều chạy qua thì một mối nối hạ nhiệt độ và mối nối kia tăng nhiệt độ."}, {"ja": "気体(きたい)では、定圧比熱(ていあつひねつ)は定容比熱(ていようひねつ)より大(おお)きい。", "vi": "Đối với chất khí, nhiệt dung riêng đẳng áp lớn hơn nhiệt dung riêng đẳng tích."}], "correctIndex": 0, "explanationSummaryJa": "熱力学(ねつりきがく)の基本法則(きほんほうそく)（カルノーサイクル・エントロピー・ペルチェ効果(こうか)・比熱(ひねつ)）に関(かん)する問題(もんだい)です。", "explanationSummaryVi": "Câu hỏi về các kiến thức nhiệt động lực học cơ bản: chu trình Carnot, entropy, hiệu ứng Peltier và nhiệt dung riêng.", "explanationDetails": [{"title": "選択肢1. カルノーサイクルの熱効率", "mark": "×", "ja": "誤(あやま)りです。カルノーサイクルの熱効率(ねつこうりつ) η = 1 − (TL / TH) であり、高温熱源(こうおんねつげん)と低温熱源(ていおんねつげん)の温度差(おんどさ)が大(おお)きいほど高(たか)くなります（温度比(おんどひ)の二乗(にじょう)に比例(ひれい)するわけではありません）。", "vi": "SAI (Đây là đáp án cần chọn). Hiệu suất Carnot η = 1 − TL/TH, càng cao khi chênh lệch nhiệt độ giữa nguồn nóng và nguồn lạnh càng lớn, không tỷ lệ với bình phương tỷ số nhiệt độ."}, {"title": "選択肢2. エントロピーの増大", "mark": "○", "ja": "正(ただ)しいです（エントロピー増大(ぞうだい)の法則(ほうそく)）。", "vi": "ĐÚNG (Định luật tăng entropy trong hệ cô lập/đoạn nhiệt)."}, {"title": "選択肢3. ペルチェ効果", "mark": "○", "ja": "正(ただ)しいです。この現象(げんしょう)を一般(いっぱん)にペルチェ効果(こうか)といいます。", "vi": "ĐÚNG. Hiện tượng này gọi là hiệu ứng Peltier (ペルチェ効果)."}, {"title": "選択肢4. 定圧比熱と定容比熱", "mark": "○", "ja": "正(ただ)しいです。定圧比熱(ていあつひねつ)が定容比熱(ていようひねつ)よりも大(おお)きくなるのは、熱量(ねつりょう)が温度上昇(おんどじょうしょう)だけではなく、膨張(ぼうちょう)し外部(がいぶ)へ仕事(しごと)するのにも使用(しよう)されるためです。", "vi": "ĐÚNG. Nhiệt dung riêng đẳng áp lớn hơn đẳng tích vì nhiệt lượng cấp vào không chỉ làm tăng nhiệt độ mà còn dùng để giãn nở sinh công ra bên ngoài."}]}, {"id": "kansekou_2026_q6", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問6（一般基礎・電気・建築 問6）", "questionJa": "下図(かず)に示(しめ)す等質(とうしつ)な材料(ざいりょう)でできた両面(りょうめん)が平行(へいこう)な平面壁内(へいめんへきない)を、高温側壁面(こうおんがわへきめん)から低温側壁面(ていおんがわへきめん)へ壁(かべ)を通(とお)して2秒間(びょうかん)で移動(いどう)する熱量(ねつりょう)が32Jの場合(ばあい)、壁(かべ)の熱伝導率(ねつでんどうりつ)の値(あたい)として適当(てきとう)なものはどれか。\nただし、高温側壁面(こうおんがわへきめん)と低温側壁面(ていおんがわへきめん)の温度差(おんどさ)は5K、壁(かべ)の表面積(ひょうめんせき)は各(かく)2m²、厚(あつ)さは1mとする。", "questionVi": "Xét bức tường phẳng hai mặt song song bằng vật liệu đồng chất như hình dưới. Nếu nhiệt lượng truyền qua tường từ mặt nóng sang mặt lạnh trong 2 giây là 32 J, hệ số dẫn nhiệt của tường là bao nhiêu? Biết chênh lệch nhiệt độ 2 mặt là 5 K, diện tích mỗi mặt tường là 2 m², chiều dày tường là 1 m.", "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"175\" y=\"35\" width=\"110\" height=\"145\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"80\" y1=\"45\" x2=\"173\" y2=\"75\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <polyline points=\"165,67 173,75 162,76\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <text x=\"72\" y=\"24\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">こうおんがわへきめん<\/text>\n  <text x=\"72\" y=\"39\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">高温側壁面<\/text>\n  <line x1=\"380\" y1=\"45\" x2=\"287\" y2=\"75\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <polyline points=\"298,76 287,75 295,67\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <text x=\"388\" y=\"24\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">ていおんがわへきめん<\/text>\n  <text x=\"388\" y=\"39\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">低温側壁面<\/text>\n  <path d=\"M 178 108 Q 184 102 190 108 T 202 108 T 214 108 T 226 108 T 238 108 T 250 108 T 262 108 L 274 108\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/>\n  <polygon points=\"272,103 283,108 272,113\" fill=\"#0f172a\"/>\n  <text x=\"230\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">ねつ<\/text>\n  <text x=\"230\" y=\"99\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">熱<\/text>\n  <text x=\"230\" y=\"150\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">かべ<\/text>\n  <text x=\"230\" y=\"166\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">壁<\/text>\n  <line x1=\"177\" y1=\"194\" x2=\"283\" y2=\"194\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <polyline points=\"185,189 177,194 185,199\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <polyline points=\"275,189 283,194 275,199\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <text x=\"230\" y=\"213\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">厚さ L = 1m<\/text>\n<\/svg>", "options": [{"ja": "0.4W/(m・K)", "vi": "0.4 W/(m·K)"}, {"ja": "1.6W/(m・K)", "vi": "1.6 W/(m·K)"}, {"ja": "6.4W/(m・K)", "vi": "6.4 W/(m·K)"}, {"ja": "25.6W/(m・K)", "vi": "25.6 W/(m·K)"}], "correctIndex": 1, "explanationSummaryJa": "熱伝導(ねつでんどう)に関(かん)する問題(もんだい)です。\n壁(かべ)が単層(たんそう)の場合(ばあい)、1秒当(びょうあ)たりの伝熱量(でんねつりょう) Q [W] は次(つぎ)の式(しき)で表(あらわ)されます：\nQ = λ × ΔT × A / L\n（Q：伝熱量(でんねつりょう) [W]、λ：熱伝導率(ねつでんどうりつ) [W/(m・K)]、ΔT：温度差(おんどさ) [K]、A：面積(めんせき) [m²]、L：厚(あつ)み [m]）\nまず1秒当(びょうあ)たりの伝熱量(でんねつりょう)を求(もと)めます：Q = 32J ÷ 2秒(びょう) = 16W。", "explanationSummaryVi": "Bài toán về dẫn nhiệt qua tường phẳng đơn lớp: Q = λ × ΔT × A / L.\nTrong đó: Q là lưu lượng nhiệt truyền mỗi giây (W = J/s), λ là hệ số dẫn nhiệt W/(m·K), ΔT = 5 K, A = 2 m², L = 1 m.\nTrước hết đổi 32 J trong 2 giây thành công suất nhiệt: Q = 32 / 2 = 16 W.", "explanationDetails": [{"title": "選択肢2. 1.6W/(m・K)", "mark": "○", "ja": "正解(せいかい)です。λ = Q × L / (A × ΔT) より、λ = 16 × 1 / (2 × 5) = 16 / 10 = 1.6 W/(m・K) となります。", "vi": "ĐÚNG. Suy ra λ = Q × L / (A × ΔT) = 16 × 1 / (2 × 5) = 1.6 W/(m·K)."}]}, {"id": "kansekou_2026_q7", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問7（一般基礎・電気・建築 問7）", "questionJa": "下図(かず)に示(しめ)す湿(しめ)り空気線図(くうきせんず)において、状態点(じょうたいてん)Aの空気(くうき)が熱交換器(ねつこうかんき)の表面(ひょうめん)に十分(じゅうぶん)に接触(せっしょく)し、その空気(くうき)の露点温度(ろてんおんど)より低(ひく)い温度(おんど)まで冷却(れいきゃく)された場合(ばあい)、熱交換器(ねつこうかんき)の表面(ひょうめん)に接(せっ)する空気層(くうきそう)の状態点(じょうたいてん)として、適当(てきとう)なものはどれか。", "questionVi": "Trên biểu đồ không khí ẩm (psychrometric chart) dưới đây, không khí ở điểm trạng thái A tiếp xúc đủ với bề mặt thiết bị trao đổi nhiệt và được làm lạnh xuống nhiệt độ thấp hơn nhiệt độ điểm sương của nó. Điểm trạng thái nào biểu thị lớp không khí tiếp xúc bề mặt thiết bị trao đổi nhiệt?", "svg": "<svg viewBox=\"0 0 460 250\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"55\" y1=\"205\" x2=\"365\" y2=\"205\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"365\" y1=\"205\" x2=\"365\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"55\" y1=\"175\" x2=\"225\" y2=\"35\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <path d=\"M 55 188 Q 165 135 260 35\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"210\" y=\"222\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">かんきゅうおんど<\/text>\n  <text x=\"210\" y=\"238\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">乾球温度 t 〔℃〕<\/text>\n  <text transform=\"translate(392,120) rotate(-90)\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">ぜったいしつど<\/text>\n  <text transform=\"translate(410,120) rotate(-90)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">絶対湿度 x 〔kg/kg(DA)〕<\/text>\n  <text transform=\"translate(132,96) rotate(-39)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">比エンタルピー h 〔kJ/kg(DA)〕<\/text>\n  <text transform=\"translate(172,112) rotate(-42)\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">飽和空気線<\/text>\n  <circle cx=\"245\" cy=\"135\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"256\" y=\"140\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">A<\/text>\n  <circle cx=\"195\" cy=\"103\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"206\" y=\"108\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">①<\/text>\n  <circle cx=\"185\" cy=\"135\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"196\" y=\"140\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">②<\/text>\n  <circle cx=\"115\" cy=\"155\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"108\" y=\"176\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">③<\/text>\n  <circle cx=\"185\" cy=\"160\" r=\"4.5\" fill=\"#0f172a\"/><text x=\"196\" y=\"165\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">④<\/text>\n<\/svg>", "options": [{"ja": "①", "vi": "Điểm ①"}, {"ja": "②", "vi": "Điểm ②"}, {"ja": "③", "vi": "Điểm ③"}, {"ja": "④", "vi": "Điểm ④"}], "correctIndex": 2, "explanationSummaryJa": "冷房時(れいぼうじ)の湿(しめ)り空気線図(くうきせんず)に関(かん)する問題(もんだい)です。\n熱交換器(ねつこうかんき)のコイル表面(ひょうめん)で露点温度以下(ろてんおんどいか)に冷(ひ)やされた空気(くうき)は、水蒸気(すいじょうき)が凝縮(ぎょうしゅく)して水滴(すいてき)になります（飽和状態(ほうわじょうたい)）。\nそのため、状態点(じょうたいてん)は「飽和空気線上(ほうわくうきせんじょう)にあり、且(か)つ冷却除湿(れいきゃくじょしつ)で乾球温度(かんきゅうおんど)と絶対湿度(ぜったいしつど)がともに低下(ていか)しているもの」を選択(せんたく)します。", "explanationSummaryVi": "Khi không khí được làm lạnh xuống dưới nhiệt độ điểm sương trên bề mặt dàn lạnh, hơi nước ngưng tụ thành giọt (làm lạnh kèm tách ẩm) và lớp khí sát bề mặt đạt trạng thái bão hòa. Do đó điểm trạng thái phải nằm trên đường không khí bão hòa (飽和空気線), đồng thời cả nhiệt độ bầu khô (t) và độ ẩm tuyệt đối (x) đều giảm so với A.", "explanationDetails": [{"title": "選択肢1. ①", "mark": "×", "ja": "状態点(じょうたいてん)は飽和空気線上(ほうわくうきせんじょう)にありますが、絶対湿度(ぜったいしつど)が上昇(じょうしょう)しているため誤(あやま)りです。", "vi": "SAI. Nằm trên đường bão hòa nhưng độ ẩm tuyệt đối x lại tăng lên."}, {"title": "選択肢2. ②", "mark": "×", "ja": "状態点(じょうたいてん)は飽和空気線上(ほうわくうきせんじょう)になく、絶対湿度(ぜったいしつど)が一定(いってい)のまま乾球温度(かんきゅうおんど)のみ低下(ていか)（顕熱冷却(けんねつれいきゃく)）しているため誤(あやま)りです。", "vi": "SAI. Không nằm trên đường bão hòa; độ ẩm tuyệt đối giữ nguyên (chỉ làm lạnh hiện nhiệt, chưa xuống dưới điểm sương)."}, {"title": "選択肢3. ③", "mark": "○", "ja": "状態点(じょうたいてん)は飽和空気線上(ほうわくうきせんじょう)にあり、乾球温度(かんきゅうおんど)と絶対湿度(ぜったいしつど)がともに低下(ていか)しているため正(ただ)しいです。", "vi": "ĐÚNG. Điểm ③ nằm trên đường không khí bão hòa và có cả nhiệt độ bầu khô lẫn độ ẩm tuyệt đối thấp hơn điểm A."}, {"title": "選択肢4. ④", "mark": "×", "ja": "飽和空気線上(ほうわくうきせんじょう)にないため誤(あやま)りです。", "vi": "SAI. Không nằm trên đường không khí bão hòa."}]}, {"id": "kansekou_2026_q8", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問8（一般基礎・電気・建築 問8）", "questionJa": "下図(かず)は、温室効果(おんしつこうか)ガスである二酸化炭素(にさんかたんそ)、メタン、一酸化二窒素(いっさんかにちっそ)及(およ)びハイドロフルオロカーボン類(るい)（HFCs）の日本(にほん)の排出量(はいしゅつりょう)の算定値(さんていち)（CO₂換算(かんさん)）の1990年度(ねんど)から2023年度(ねんど)（ただし、HFCsは1990年(ねん)から2023年(ねん)）までの推移(すいい)である。二酸化炭素(にさんかたんそ)の排出量(はいしゅつりょう)の算定値(さんていち)（CO₂換算(かんさん)）の推移(すいい)を表(あらわ)したものとして、適当(てきとう)なものはどれか。\nなお、下図(かず)は、環境省(かんきょうしょう)が発表(はっぴょう)した日本(にほん)の温室効果(おんしつこうか)ガスの排出量(はいしゅつりょう)の算定値(さんていち)（CO₂換算(かんさん)）を用(もち)いて、作成(さくせい)したものである。", "questionVi": "Biểu đồ dưới thể hiện diễn biến lượng phát thải (quy đổi CO₂) của các khí nhà kính tại Nhật Bản từ năm 1990 đến 2023 gồm CO₂, Metan, N₂O và nhóm HFCs. Đường nào biểu thị lượng phát thải CO₂?", "svg": "<svg viewBox=\"0 0 480 280\" width=\"100%\" style=\"max-width:460px;display:block;margin:10px auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g stroke=\"#cbd5e1\" stroke-width=\"0.9\">\n    <line x1=\"88\" y1=\"25\" x2=\"455\" y2=\"25\"/><line x1=\"88\" y1=\"53\" x2=\"455\" y2=\"53\"/><line x1=\"88\" y1=\"81\" x2=\"455\" y2=\"81\"/>\n    <line x1=\"88\" y1=\"118\" x2=\"455\" y2=\"118\"/><line x1=\"88\" y1=\"138\" x2=\"455\" y2=\"138\"/><line x1=\"88\" y1=\"158\" x2=\"455\" y2=\"158\"/>\n    <line x1=\"88\" y1=\"178\" x2=\"455\" y2=\"178\"/><line x1=\"88\" y1=\"198\" x2=\"455\" y2=\"198\"/><line x1=\"88\" y1=\"218\" x2=\"455\" y2=\"218\"/><line x1=\"88\" y1=\"238\" x2=\"455\" y2=\"238\"/>\n    <line x1=\"95\" y1=\"25\" x2=\"95\" y2=\"238\"/><line x1=\"147\" y1=\"25\" x2=\"147\" y2=\"238\"/><line x1=\"200\" y1=\"25\" x2=\"200\" y2=\"238\"/>\n    <line x1=\"252\" y1=\"25\" x2=\"252\" y2=\"238\"/><line x1=\"305\" y1=\"25\" x2=\"305\" y2=\"238\"/><line x1=\"357\" y1=\"25\" x2=\"357\" y2=\"238\"/><line x1=\"410\" y1=\"25\" x2=\"410\" y2=\"238\"/>\n  <\/g>\n  <rect x=\"82\" y=\"90\" width=\"380\" height=\"16\" fill=\"#fff\"/>\n  <path d=\"M 82 93 Q 115 103 148 93 T 214 93 T 280 93 T 346 93 T 412 93 T 460 96\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <path d=\"M 82 101 Q 115 111 148 101 T 214 101 T 280 101 T 346 101 T 412 101 T 460 104\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <g font-size=\"11\" fill=\"#334155\" text-anchor=\"end\">\n    <text x=\"82\" y=\"29\">1,400<\/text><text x=\"82\" y=\"57\">1,200<\/text><text x=\"82\" y=\"85\">1,000<\/text>\n    <text x=\"82\" y=\"122\">60<\/text><text x=\"82\" y=\"142\">50<\/text><text x=\"82\" y=\"162\">40<\/text>\n    <text x=\"82\" y=\"182\">30<\/text><text x=\"82\" y=\"202\">20<\/text><text x=\"82\" y=\"222\">10<\/text><text x=\"82\" y=\"242\">0<\/text>\n  <\/g>\n  <g font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">\n    <text x=\"95\" y=\"254\">1990<\/text><text x=\"147\" y=\"254\">1995<\/text><text x=\"200\" y=\"254\">2000<\/text>\n    <text x=\"252\" y=\"254\">2005<\/text><text x=\"305\" y=\"254\">2010<\/text><text x=\"357\" y=\"254\">2015<\/text><text x=\"410\" y=\"254\">2020<\/text>\n  <\/g>\n  <text transform=\"translate(22,132) rotate(-90)\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">温室効果ガス排出量の算定値<\/text>\n  <text transform=\"translate(38,132) rotate(-90)\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">〔百万トン CO₂換算〕<\/text>\n  <text x=\"270\" y=\"272\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1e293b\">年度（HFCsは年）<\/text>\n  <polyline points=\"95,58 116,56 147,47 168,45 180,53 200,44 232,40 252,40 274,38 295,58 326,38 336,37 357,49 389,61 410,75 421,72 442,82\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <polyline points=\"95,138 126,141 147,144 179,152 200,155 232,162 252,162 284,166 305,169 336,173 368,175 410,178 442,179\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <polyline points=\"95,180 126,180 147,178 168,175 189,189 200,184 211,191 252,192 284,195 316,198 357,200 410,204 442,206\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <polyline points=\"95,211 126,207 147,195 179,196 200,198 221,210 242,216 252,216 284,210 305,205 336,194 357,185 389,177 410,171 421,170 442,175\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-dasharray=\"2.5,2.5\"/>\n  <text x=\"108\" y=\"74\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">①<\/text>\n  <text x=\"105\" y=\"133\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">②<\/text>\n  <text x=\"105\" y=\"174\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">③<\/text>\n  <text x=\"135\" y=\"213\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">④<\/text>\n<\/svg>", "options": [{"ja": "①", "vi": "Đường ① (khoảng 1.000 ~ 1.300 triệu tấn CO₂)"}, {"ja": "②", "vi": "Đường ② (khoảng 50 giảm còn 30 triệu tấn CO₂)"}, {"ja": "③", "vi": "Đường ③ (khoảng 29 giảm còn 16 triệu tấn CO₂)"}, {"ja": "④", "vi": "Đường ④ (tăng mạnh từ khoảng 2005 lên trên 30 triệu tấn CO₂)"}], "correctIndex": 0, "explanationSummaryJa": "日本(にほん)の温室効果(おんしつこうか)ガス排出量(はいしゅつりょう)の推移(すいい)に関(かん)する問題(もんだい)です。\n日本(にほん)の温室効果(おんしつこうか)ガス排出量(はいしゅつりょう)において最(もっと)も大(おお)きな割合(わりあい)（大部分(だいぶぶん)）を占(し)めるのは二酸化炭素(にさんかたんそ)（CO₂）です。", "explanationSummaryVi": "Tại Nhật Bản, khí CO₂ chiếm tỷ trọng áp đảo (khoảng hơn 90% tổng lượng phát thải khí nhà kính, mức ~1.000–1.300 triệu tấn/năm), lớn gấp hàng chục lần các khí còn lại.", "explanationDetails": [{"title": "選択肢1. ①", "mark": "○", "ja": "1990年度以降(ねんどいこう)、排出量(はいしゅつりょう)が高(たか)い割合(わりあい)を占(し)めながら推移(すいい)し、近年減少傾向(きんねんげんしょうけいこう)を示(しめ)している特徴(とくちょう)が二酸化炭素(にさんかたんそ)に一致(いっち)します。", "vi": "ĐÚNG. Đường ① ở mức rất cao (trên 1.000 triệu tấn) và giảm dần trong những năm gần đây — chính là khí CO₂."}, {"title": "選択肢2. ②", "mark": "×", "ja": "メタン（CH₄）は二酸化炭素(にさんかたんそ)より排出量(はいしゅつりょう)が大幅(おおはば)に少(すく)なく、1990年度以降(ねんどいこう)は減少傾向(げんしょうけいこう)が続(つづ)いています。", "vi": "SAI. Đường ② là khí Metan (CH₄), lượng phát thải nhỏ hơn nhiều và giảm đều từ 1990."}, {"title": "選択肢3. ③", "mark": "×", "ja": "一酸化二窒素(いっさんかにちっそ)（N₂O）の推移(すいい)に近(ちか)く、二酸化炭素(にさんかたんそ)を表(あらわ)したものではありません。", "vi": "SAI. Đường ③ là khí N₂O."}, {"title": "選択肢4. ④", "mark": "×", "ja": "HFC類(るい)は代替(だいたい)フロンとして増加(ぞうか)した特徴(とくちょう)があり、二酸化炭素(にさんかたんそ)とは推移(すいい)が異(こと)なります。", "vi": "SAI. Đường ④ là nhóm HFCs (tăng mạnh do thay thế CFC/HCFC trong máy lạnh rồi bắt đầu giảm gần đây)."}]}, {"id": "kansekou_2026_q9", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問9（一般基礎・電気・建築 問9）", "questionJa": "冬季(とうき)の外壁(がいへき)に接(せっ)する室(しつ)における室内側壁面(しつないがわへきめん)の表面結露(ひょうめんけつろ)に関(かん)する記述(きじゅつ)のうち、適当(てきとう)でないものはどれか。", "questionVi": "Trong các phát biểu sau về hiện tượng đọng sương bề mặt (ngưng tụ) ở mặt trong tường ngoài của phòng vào mùa đông, phát biểu nào KHÔNG đúng?", "svg": "", "options": [{"ja": "外壁(がいへき)2面(めん)に接(せっ)する隅(すみ)の部分(ぶぶん)は、一般的(いっぱんてき)に、中央部(ちゅうおうぶ)より結露(けつろ)を生(しょう)じやすい。", "vi": "Góc phòng tiếp giáp 2 mặt tường ngoài nhìn chung dễ bị đọng sương hơn phần giữa tường."}, {"ja": "天井(てんじょう)から温風(おんぷう)を吹出(ふきだ)す暖房(だんぼう)をしている室内(しつない)では、一般的(いっぱんてき)に、天井付近(てんじょうふきん)に比(くら)べて、床付近(ゆかふきん)の方(ほう)が結露(けつろ)を生(しょう)じやすい。", "vi": "Trong phòng sưởi bằng cách thổi khí ấm từ trần xuống, vùng gần sàn nhìn chung dễ đọng sương hơn vùng gần trần."}, {"ja": "室内空気(しつないくうき)の流動(りゅうどう)が少(すく)なくなると、結露(けつろ)を生(しょう)じやすくなる。", "vi": "Khi sự lưu thông không khí trong phòng giảm đi thì dễ xảy ra đọng sương hơn."}, {"ja": "外壁(がいへき)に断熱材(だんねつざい)を設(もう)けると、熱通過率(ねつつうかりつ)が小(ちい)さくなるため、結露(けつろ)を生(しょう)じやすくなる。", "vi": "Khi lắp vật liệu cách nhiệt ở tường ngoài, hệ số truyền nhiệt giảm đi nên dễ xảy ra đọng sương hơn."}], "correctIndex": 3, "explanationSummaryJa": "外壁(がいへき)の表面結露(ひょうめんけつろ)が発生(はっせい)しやすい条件(じょうけん)に関(かん)する問題(もんだい)です。", "explanationSummaryVi": "Câu hỏi về các điều kiện dễ gây ngưng tụ hơi nước (đọng sương) trên bề mặt trong của tường ngoài vào mùa đông.", "explanationDetails": [{"title": "選択肢1. 外壁2面に接する隅", "mark": "○", "ja": "正(ただ)しいです。外壁(がいへき)2面(めん)は外気(がいき)に触(ふ)れる面積(めんせき)が大(おお)きいため、外気(がいき)の冷(つめ)たさが室内(しつない)に伝(つた)わりやすく結露(けつろ)しやすくなります。", "vi": "ĐÚNG. Góc tiếp giáp 2 mặt tường ngoài tỏa nhiệt ra ngoài nhiều, nhiệt độ bề mặt trong hạ thấp nên dễ đọng sương hơn giữa tường."}, {"title": "選択肢2. 天井付近と床付近", "mark": "○", "ja": "正(ただ)しいです。暖気(だんき)は天井付近(てんじょうふきん)へ、冷気(れいき)は床付近(ゆかふきん)へ停滞(ていたい)しやすいため、床付近(ゆかふきん)が冷(ひ)やされて結露(けつろ)が生(しょう)じやすくなります。", "vi": "ĐÚNG. Khí nóng nhẹ nổi lên gần trần, khí lạnh nặng đọng gần sàn làm bề mặt gần sàn lạnh hơn và dễ đọng sương."}, {"title": "選択肢3. 室内空気の流動", "mark": "○", "ja": "正(ただ)しいです。室内空気(しつないくうき)の流動(りゅうどう)が少(すく)なくなると、壁面(へきめん)の冷(つめ)たい空気(くうき)が停滞(ていたい)して表面温度(ひょうめんおんど)が低下(ていか)するためです。", "vi": "ĐÚNG. Không khí ít lưu thông (như sau tủ kê sát tường) làm lớp khí lạnh đọng lại, nhiệt độ mặt tường giảm thấp nên dễ đọng sương."}, {"title": "選択肢4. 断熱材と結露", "mark": "×", "ja": "誤(あやま)りです。外壁(がいへき)に断熱材(だんねつざい)を設(もう)けると熱通過率(ねつつうかりつ)が小(ちい)さくなり、外気(がいき)の冷(つめ)たさが室内(しつない)の壁(かべ)に伝(つた)わりにくくなるため、結露(けつろ)は生(しょう)じにくくなります。", "vi": "SAI (Đây là đáp án cần chọn). Lắp cách nhiệt làm giảm hệ số truyền nhiệt, giữ bề mặt tường trong ấm hơn nên KHÓ đọng sương hơn (生じにくくなる), không phải dễ hơn."}]}, {"id": "kansekou_2026_q10", "subject": "1級管工事施工管理技士 (2026)", "meta": "1級管工事施工管理技士試験 令和8年度(2026年) 問10（一般基礎・電気・建築 問10）", "questionJa": "音(おと)、振動(しんどう)及(およ)び腐食(ふしょく)に関(かん)する記述(きじゅつ)のうち、適当(てきとう)でないものはどれか。", "questionVi": "Trong các phát biểu sau về âm thanh, rung động và ăn mòn kim loại, phát biểu nào KHÔNG đúng?", "svg": "", "options": [{"ja": "NC曲線(きょくせん)で示(しめ)される音圧(おんあつ)レベルの許容値(きょようち)は、周波数(しゅうはすう)が高(たか)いほど小(ちい)さい。", "vi": "Giá trị cho phép của mức áp suất âm trên đường cong NC càng nhỏ khi tần số càng cao."}, {"ja": "金属(きんぞく)バネより防振(ぼうしん)ゴムの方(ほう)が、加振力(かしんりょく)の振動数(しんどうすう)が低(ひく)い系(けい)の防振材料(ぼうしんざいりょう)として適(てき)している。", "vi": "Cao su chống rung thích hợp hơn lò xo kim loại cho hệ có tần số lực kích thích thấp."}, {"ja": "酸素(さんそ)を含(ふく)む水中(すいちゅう)での鉄(てつ)の腐食速度(ふしょくそくど)は、水温(すいおん)の影響(えいきょう)を受(う)ける。", "vi": "Tốc độ ăn mòn của sắt trong nước có hòa tan oxy chịu ảnh hưởng của nhiệt độ nước."}, {"ja": "水中(すいちゅう)でイオン化傾向(かけいこう)が異(こと)なる金属(きんぞく)を接触(せっしょく)させた場合(ばあい)、イオン化傾向(かけいこう)が大(おお)きい金属(きんぞく)の方(ほう)が腐食(ふしょく)しやすい。", "vi": "Khi cho hai kim loại có tính khử (xu hướng ion hóa) khác nhau tiếp xúc trong nước, kim loại có xu hướng ion hóa lớn hơn sẽ dễ bị ăn mòn hơn."}], "correctIndex": 1, "explanationSummaryJa": "音(おと)（NC曲線(きょくせん)）、防振材料(ぼうしんざいりょう)、金属(きんぞく)の腐食(ふしょく)に関(かん)する問題(もんだい)です。", "explanationSummaryVi": "Câu hỏi tổng hợp kiến thức cơ sở về đường cong tiếng ồn NC, vật liệu chống rung thiết bị và hiện tượng ăn mòn điện hóa.", "explanationDetails": [{"title": "選択肢1. NC曲線", "mark": "○", "ja": "記載(きさい)の通(とお)りです。NC曲線(きょくせん)は騒音(そうおん)を評価(ひょうか)する指標(しひょう)で、高周波(こうしゅうは)ほど耳(みみ)に響(ひび)きやすいため許容値(きょようち)が小(ちい)さくなります。", "vi": "ĐÚNG. Tai người nhạy cảm hơn với âm tần số cao nên đường cong NC dốc xuống về phía tần số cao (mức dB cho phép nhỏ dần)."}, {"title": "選択肢2. 金属バネと防振ゴム", "mark": "×", "ja": "誤(あやま)りです。金属(きんぞく)バネの方(ほう)が防振(ぼうしん)ゴムよりも固有振動数(こゆうしんどうすう)を低(ひく)くできるため、加振力(かしんりょく)の振動数(しんどうすう)が低(ひく)い系(けい)の防振材料(ぼうしんざいりょう)として適(てき)しています。", "vi": "SAI (Đây là đáp án cần chọn). Lò xo kim loại (金属バネ) có thể tạo tần số dao động riêng thấp hơn cao su chống rung, nên lò xo kim loại mới thích hợp hơn cho hệ rung tần số thấp."}, {"title": "選択肢3. 水温と鉄の腐食速度", "mark": "○", "ja": "記載(きさい)の通(とお)りです。酸素(さんそ)を含(ふく)む水中(すいちゅう)での鉄(てつ)の腐食速度(ふしょくそくど)は、開放系(かいほうけい)では水温(すいおん)約(やく)80℃まで増加(ぞうか)します。", "vi": "ĐÚNG. Trong nước chứa oxy (hệ hở), tốc độ ăn mòn sắt tăng theo nhiệt độ cho đến khoảng 80°C rồi mới giảm do lượng oxy hòa tan thoát ra."}, {"title": "選択肢4. 異種金属接触腐食", "mark": "○", "ja": "記載(きさい)の通(とお)りです。イオン化傾向(かけいこう)の大(おお)きい金属(きんぞく)（亜鉛(あえん)や鉄(てつ)など）が陽極(ようきょく)となって優先的(ゆうせんてき)に腐食(ふしょく)します。", "vi": "ĐÚNG. Kim loại hoạt động mạnh hơn (xu hướng ion hóa lớn hơn như kẽm, sắt khi tiếp xúc với đồng) sẽ bị ăn mòn điện hóa trước."}]}, {"id": "kenchikushi2_2024_keikaku_q1", "subject": "2級建築士 / 計画 (2024)", "meta": "2級建築士 2024年 計画 問1（日本の歴史的な建築物）", "questionJa": "日本(にほん)の歴史的(れきしてき)な建築物(けんちくぶつ)に関(かん)する次(つぎ)の記述(きじゅつ)のうち、最(もっと)も不適当(ふてきとう)なものはどれか。", "questionVi": "Trong các phát biểu sau về công trình kiến trúc lịch sử Nhật Bản, phát biểu nào KHÔNG phù hợp nhất?", "svg": "", "options": [{"ja": "中尊寺金色堂(ちゅうそんじこんじきどう)（岩手県(いわてけん)）は、外観(がいかん)が総漆塗(そううるしぬ)りの金箔押(きんぱくお)しで仕上(しあ)げられた方三間(ほうさんげん)の仏堂(ぶつどう)である。", "vi": "Chuson-ji Konjikido (tỉnh Iwate) là Phật đường hình vuông 3 gian, bên ngoài hoàn thiện bằng sơn mài dát vàng toàn bộ."}, {"ja": "住吉大社本殿(すみよしたいしゃほんでん)（大阪府(おおさかふ)）は、四周(ししゅう)に回(まわ)り縁(えん)がなく、内部(ないぶ)は内陣(ないじん)と外陣(げじん)に区分(くぶん)されている等(など)の特徴(とくちょう)をもった住吉造(すみよしづく)りの建築物(けんちくぶつ)である。", "vi": "Chính điện Sumiyoshi Taisha (Osaka) mang kiểu Sumiyoshi-zukuri: không có hành lang bao quanh bốn phía, bên trong chia thành nội điện và ngoại điện."}, {"ja": "厳島神社社殿(いつくしまじんじゃしゃでん)（広島県(ひろしまけん)）は、両流(りょうなが)れ造(づく)りの屋根(やね)をもつ本殿(ほんでん)と拝殿(はいでん)、祓殿(はらいでん)、舞台(ぶたい)、回廊(かいろう)などで構成(こうせい)された建築物(けんちくぶつ)である。", "vi": "Quần thể đền Itsukushima (Hiroshima) gồm chính điện mái kiểu Ryonagare-zukuri, bái điện, điện thanh tẩy, sân khấu và hành lang."}, {"ja": "出雲大社本殿(いずもたいしゃほんでん)（島根県(しまねけん)）は、神社本殿(じんじゃほんでん)の一形式(いちけいしき)の大社造(たいしゃづく)りであり、平入(ひらい)りの建築物(けんちくぶつ)である。", "vi": "Chính điện Izumo Taisha (Shimane) theo kiểu Taisha-zukuri và là công trình có lối vào phía mái song song đỉnh mái (Hirairi)."}, {"ja": "日光東照宮(にっこうとうしょうぐう)（栃木県(とちぎけん)）は、本殿(ほんでん)と拝殿(はいでん)とを石(いし)の間(ま)で繋(つな)ぐ権現造(ごんげんづく)りの霊廟建築(れいびょうけんちく)である。", "vi": "Nikko Toshogu (Tochigi) là kiến trúc lăng miếu kiểu Gongen-zukuri nối chính điện và bái điện bằng gian đá (Ishi-no-ma)."}], "correctIndex": 3, "explanationSummaryJa": "日本(にほん)の伝統的(でんとうてき)な社寺建築(しゃじけんちく)の様式(ようしき)（大社造(たいしゃづく)り・住吉造(すみよしづく)り・権現造(ごんげんづく)り等(など)）に関(かん)する問題(もんだい)です。", "explanationSummaryVi": "Câu hỏi phân biệt đặc trưng các phong cách kiến trúc đền chùa cổ điển Nhật Bản.", "explanationDetails": [{"title": "選択肢4. 出雲大社本殿（大社造り）", "mark": "×", "ja": "誤(あやま)りです。大社造(たいしゃづく)りは「平入(ひらい)り」ではなく「妻入(つまい)り」（切妻屋根(きりづまやね)の妻側(つまがわ)に入口(いりぐち)がある形式(けいしき)）の建築物(けんちくぶつ)です。なお、平入(ひらい)りの代表例(だいひょうれい)は伊勢神宮(いせじんぐう)の神明造(しんめいづく)りです。", "vi": "SAI (Đáp án cần chọn). Kiến trúc Taisha-zukuri (Đền Izumo Taisha) có lối vào ở phía đầu hồi (妻入り - Tsumairi), không phải phía song song sống mái (平入り - Hirairi như đền Ise Jingu)."}]}];
+const STORAGE_KEY_ANS = 'study_notes_answers_v1';
+const STORAGE_KEY_CUSTOM_Q = 'study_notes_custom_q_v1';
+const STORAGE_KEY_CFG = 'study_notes_cfg_v1';
+
+let allQuestions = [];
+let filteredQuestions = [];
+let currentIndex = 0;
+let answers = {};
+let showGlobalFuri = true;
+let showGlobalVi = false;
+let fontSize = 16;
+let isAdmin = false;
+let cfg = { adminPass: '1234', title: 'Study Notes' };
+
+function loadConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || 'null');
+    if (saved) cfg = { ...cfg, ...saved };
+  } catch (e) {}
+  document.title = cfg.title;
+  document.getElementById('appTitle').textContent = cfg.title;
+  document.getElementById('newTabTitle').value = cfg.title;
+}
+
+function loadAnswers() {
+  try {
+    answers = JSON.parse(localStorage.getItem(STORAGE_KEY_ANS) || '{}');
+  } catch (e) { answers = {}; }
+}
+
+function saveAnswers() {
+  try { localStorage.setItem(STORAGE_KEY_ANS, JSON.stringify(answers)); } catch (e) {}
+}
+
+function mergeById(baseList, extraList) {
+  const map = new Map();
+  baseList.forEach(q => map.set(q.id, q));
+  extraList.forEach(q => map.set(q.id, q));
+  return Array.from(map.values());
+}
+
+async function initData() {
+  loadConfig();
+  loadAnswers();
+  let baseData = EMBEDDED_FALLBACK;
+  let sourceLabel = 'Offline sẵn có';
+
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    try {
+      const resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const remote = await resp.json();
+        if (Array.isArray(remote) && remote.length > 0) {
+          baseData = remote;
+          sourceLabel = 'Đã đồng bộ data.json';
+        }
+      }
+    } catch (e) {
+      sourceLabel = 'Dùng dữ liệu nhúng';
+    }
+  }
+
+  let customAdded = [];
+  try {
+    const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_Q) || '[]');
+    if (Array.isArray(savedCustom)) customAdded = savedCustom;
+  } catch (e) {}
+
+  allQuestions = mergeById(baseData, customAdded);
+  document.getElementById('dataSourceBadge').textContent = sourceLabel + ' (' + allQuestions.length + ' câu)';
+  buildSubjectFilter();
+  applyFilter();
+}
+
+function buildSubjectFilter() {
+  const sel = document.getElementById('subjectFilter');
+  const subjects = Array.from(new Set(allQuestions.map(q => q.subject)));
+  sel.innerHTML = '<option value="ALL">Tất cả môn (' + allQuestions.length + ')</option>' +
+    subjects.map(s => {
+      const cnt = allQuestions.filter(q => q.subject === s).length;
+      return '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + ' (' + cnt + ')</option>';
+    }).join('');
+}
+
+function onFilterChange() {
+  currentIndex = 0;
+  applyFilter();
+}
+
+function applyFilter() {
+  const val = document.getElementById('subjectFilter').value;
+  filteredQuestions = val === 'ALL' ? allQuestions.slice() : allQuestions.filter(q => q.subject === val);
+  if (currentIndex >= filteredQuestions.length) currentIndex = 0;
+  renderAll();
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderRuby(text) {
+  const safe = escapeHtml(text);
+  return safe.replace(/([一-龯々ヶ]+)\(([ぁ-んァ-ヶー]+)\)/g, '<ruby>$1<rt>$2</rt></ruby>');
+}
+
+function renderAll() {
+  renderStats();
+  renderNav();
+  renderCurrentQuestion();
+}
+
+function renderStats() {
+  const total = filteredQuestions.length;
+  let done = 0, ok = 0;
+  filteredQuestions.forEach(q => {
+    if (answers[q.id] !== undefined) {
+      done++;
+      if (answers[q.id] === q.correctIndex) ok++;
+    }
+  });
+  const pct = done ? Math.round((ok / done) * 100) : 0;
+  document.getElementById('statsLine').textContent = 'Đã làm: ' + done + '/' + total + ' • Đúng: ' + ok + ' (' + pct + '%)';
+}
+
+function renderNav() {
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = filteredQuestions.map((q, idx) => {
+    let cls = 'q-dot';
+    if (idx === currentIndex) cls += ' current';
+    if (answers[q.id] !== undefined) {
+      cls += (answers[q.id] === q.correctIndex) ? ' answered-ok' : ' answered-bad';
+    }
+    return '<button class="' + cls + '" onclick="jumpTo(' + idx + ')">' + (idx + 1) + '</button>';
+  }).join('');
+}
+
+function renderCurrentQuestion() {
+  const qArea = document.getElementById('questionArea');
+  const rArea = document.getElementById('resultArea');
+  if (!filteredQuestions.length) {
+    qArea.innerHTML = '<div class="card">Chưa có câu hỏi nào.</div>';
+    rArea.innerHTML = '';
+    return;
+  }
+
+  const q = filteredQuestions[currentIndex];
+  const picked = answers[q.id];
+  const isAnswered = picked !== undefined;
+  const furiClass = showGlobalFuri ? '' : 'no-furi';
+  const viHidden = showGlobalVi ? '' : 'hidden';
+
+  let optionsHtml = q.options.map((opt, idx) => {
+    let cls = 'opt-card';
+    if (isAnswered) {
+      if (idx === q.correctIndex) cls += ' opt-correct';
+      else if (idx === picked) cls += ' opt-wrong';
+    }
+    return '<div class="' + cls + '" onclick="selectOption(' + idx + ')">' +
+      '<div class="opt-num">' + (idx + 1) + '</div>' +
+      '<div class="opt-body">' +
+        '<div class="' + furiClass + '">' + renderRuby(opt.ja) + '</div>' +
+        '<div class="opt-vi vi-local ' + viHidden + '">' + escapeHtml(opt.vi) + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  let quickBtns = q.options.map((_, idx) => {
+    const pCls = (picked === idx) ? ' picked' : '';
+    return '<button class="quick-num' + pCls + '" onclick="selectOption(' + idx + ')">' + (idx + 1) + '</button>';
+  }).join('');
+
+  qArea.innerHTML =
+    '<div class="card">' +
+      '<div class="q-meta">' +
+        '<div><b>Câu ' + (currentIndex + 1) + '/' + filteredQuestions.length + '</b> — ' + escapeHtml(q.meta) + '</div>' +
+        '<div class="mini-toggles">' +
+          '<button class="mini-btn ' + (showGlobalFuri ? 'on' : '') + '" onclick="toggleGlobalFuri()">ふり</button>' +
+          '<button class="mini-btn ' + (showGlobalVi ? 'on' : '') + '" onclick="toggleGlobalVi()">VI</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="q-text ' + furiClass + '">' + renderRuby(q.questionJa) + '</div>' +
+      '<div class="vi-box vi-local ' + viHidden + '">' + escapeHtml(q.questionVi) + '</div>' +
+      (q.svg ? '<div style="margin:12px 0;">' + q.svg + '</div>' : '') +
+      '<div class="options">' + optionsHtml + '</div>' +
+      '<div class="quick-bar">' + quickBtns + '</div>' +
+    '</div>';
+
+  if (!isAnswered) {
+    rArea.innerHTML = '';
+    return;
+  }
+
+  const isRight = (picked === q.correctIndex);
+  const detailsHtml = (q.explanationDetails || []).map(item =>
+    '<div class="exp-item">' +
+      '<div class="exp-item-head">' + escapeHtml(item.title) + '</div>' +
+      '<div class="' + furiClass + '"><span class="exp-mark">' + escapeHtml(item.mark) + '</span>' + renderRuby(item.ja) + '</div>' +
+      '<div class="vi-box vi-local ' + viHidden + '">' + escapeHtml(item.vi) + '</div>' +
+    '</div>'
+  ).join('');
+
+  rArea.innerHTML =
+    '<div class="result-banner">' +
+      '<div class="result-badge">' +
+        '<div class="result-badge-top">解答結果</div>' +
+        '<div class="result-symbol ' + (isRight ? 'sym-ok' : 'sym-bad') + '">' + (isRight ? '○' : '×') + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div style="font-size:1.1em;font-weight:700;">正解は ' + (q.correctIndex + 1) + ' です。 ' + (isRight ? '(Chính xác!)' : '(Chưa đúng)') + '</div>' +
+        '<div style="color:#475569;">あなたの解答は：' + (picked + 1) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="exp-section-title">01</div>' +
+      '<div class="q-text ' + furiClass + '">' + renderRuby(q.explanationSummaryJa) + '</div>' +
+      '<div class="vi-box vi-local ' + viHidden + '">' + escapeHtml(q.explanationSummaryVi) + '</div>' +
+      detailsHtml +
+    '</div>';
+}
+
+function selectOption(optIdx) {
+  const q = filteredQuestions[currentIndex];
+  if (!q) return;
+  answers[q.id] = optIdx;
+  saveAnswers();
+  renderAll();
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goStep(delta) {
+  if (!filteredQuestions.length) return;
+  currentIndex = (currentIndex + delta + filteredQuestions.length) % filteredQuestions.length;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleGlobalFuri() {
+  showGlobalFuri = !showGlobalFuri;
+  document.getElementById('btnGlobalFuri').classList.toggle('active', showGlobalFuri);
+  renderCurrentQuestion();
+}
+
+function toggleGlobalVi() {
+  showGlobalVi = !showGlobalVi;
+  document.getElementById('btnGlobalVi').classList.toggle('active', showGlobalVi);
+  renderCurrentQuestion();
+}
+
+function changeFont(delta) {
+  fontSize = Math.min(22, Math.max(13, fontSize + delta));
+  document.body.style.fontSize = fontSize + 'px';
+}
+
+function resetProgress() {
+  if (!confirm('Xóa kết quả đã chọn để làm lại từ đầu?')) return;
+  answers = {};
+  saveAnswers();
+  renderAll();
+}
+
+function openAuthModal() {
+  document.getElementById('loginMsg').textContent = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('authModal').classList.remove('hidden');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (u === 'admin' && p === cfg.adminPass) {
+    isAdmin = true;
+    document.getElementById('btnAuth').classList.add('hidden');
+    document.getElementById('btnAdmin').classList.remove('hidden');
+    closeModal('authModal');
+    openAdminModal();
+  } else {
+    document.getElementById('loginMsg').textContent = 'Sai tài khoản hoặc mật khẩu.';
+  }
+}
+
+function doLogout() {
+  isAdmin = false;
+  document.getElementById('btnAuth').classList.remove('hidden');
+  document.getElementById('btnAdmin').classList.add('hidden');
+  closeModal('adminModal');
+}
+
+function openAdminModal() {
+  if (!isAdmin) return openAuthModal();
+  renderAdminQList();
+  document.getElementById('adminModal').classList.remove('hidden');
+}
+
+function switchAdminTab(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('adminTab' + i).classList.toggle('hidden', i !== n);
+    document.getElementById('tabBtn' + i).classList.toggle('active', i === n);
+  });
+}
+
+function renderAdminQList() {
+  const box = document.getElementById('adminQList');
+  box.innerHTML = allQuestions.map((q, i) =>
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;">' +
+      '<div style="font-size:13px;"><b>#' + (i+1) + '</b> ' + escapeHtml(q.meta) + '</div>' +
+      '<button class="btn-danger" onclick="deleteQ('' + escapeHtml(q.id) + '')">Xóa</button>' +
+    '</div>'
+  ).join('');
+}
+
+function deleteQ(id) {
+  if (!confirm('Xóa câu hỏi này khỏi bộ nhớ trình duyệt?')) return;
+  allQuestions = allQuestions.filter(q => q.id !== id);
+  try { localStorage.setItem(STORAGE_KEY_CUSTOM_Q, JSON.stringify(allQuestions)); } catch (e) {}
+  buildSubjectFilter();
+  applyFilter();
+  renderAdminQList();
+}
+
+function mergePastedJson() {
+  const txt = document.getElementById('jsonPaste').value.trim();
+  const msg = document.getElementById('jsonMsg');
+  try {
+    const parsed = JSON.parse(txt);
+    const arr = Array.isArray(parsed) ? parsed : [parsed];
+    allQuestions = mergeById(allQuestions, arr);
+    localStorage.setItem(STORAGE_KEY_CUSTOM_Q, JSON.stringify(allQuestions));
+    buildSubjectFilter();
+    applyFilter();
+    renderAdminQList();
+    document.getElementById('jsonPaste').value = '';
+    msg.style.color = '#065f46';
+    msg.textContent = 'Đã gộp thành công ' + arr.length + ' câu. Tổng hiện có: ' + allQuestions.length + ' câu.';
+  } catch (e) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = 'Lỗi cú pháp JSON: ' + e.message;
+  }
+}
+
+function exportDataJson() {
+  const blob = new Blob([JSON.stringify(allQuestions, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'data.json';
+  a.click();
+}
+
+function clearLocalOverrides() {
+  if (!confirm('Xóa các chỉnh sửa tạm trên máy này để tải đúng theo data.json gốc?')) return;
+  localStorage.removeItem(STORAGE_KEY_CUSTOM_Q);
+  location.reload();
+}
+
+function saveSettings() {
+  const np = document.getElementById('newAdminPass').value;
+  const nt = document.getElementById('newTabTitle').value.trim() || 'Study Notes';
+  if (np) cfg.adminPass = np;
+  cfg.title = nt;
+  localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(cfg));
+  loadConfig();
+  document.getElementById('newAdminPass').value = '';
+  document.getElementById('settingsMsg').textContent = 'Đã lưu cài đặt.';
+}
+
+initData();
+</script>
+</body>
+</html>
