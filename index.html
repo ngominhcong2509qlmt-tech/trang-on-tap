@@ -571,7 +571,7 @@ function renderAdminQList() {
   box.innerHTML = allQuestions.map((q, i) =>
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;">' +
       '<div style="font-size:13px;"><b>#' + (i+1) + '</b> ' + escapeHtml(q.meta) + '</div>' +
-      '<button class="btn-danger" onclick="deleteQ('' + escapeHtml(q.id) + '')">Xóa</button>' +
+      '<button class="btn-danger" data-id="' + escapeHtml(q.id) + '" onclick="deleteQ(this.dataset.id)">Xóa</button>' +
     '</div>'
   ).join('');
 }
