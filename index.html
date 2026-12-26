@@ -387,6 +387,378 @@
     .hero-title { font-size: 18px; }
     .course-grid { grid-template-columns: 1fr; }
   }
+
+  /* ================= 2-COLUMN SHELL + GEMINI SIDEBAR ================= */
+  :root {
+    --topbar-h: 64px;
+    --gemini-w: 400px;
+    --gemini-accent: #2563eb;
+    --gemini-soft: #eff6ff;
+    --gemini-border: #bfdbfe;
+  }
+  .btn-gemini {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+  .btn-gemini:hover { filter: brightness(1.06); background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+  .btn-gemini.inactive {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: none;
+  }
+  .btn-gemini.inactive:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+
+  .app-shell {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+  .app-shell .container {
+    flex: 1;
+    min-width: 0;
+    max-width: 880px;
+    margin: 20px 0 60px;
+    padding: 0;
+  }
+
+  .gemini-panel {
+    width: var(--gemini-w);
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(var(--topbar-h) + 12px);
+    height: calc(100vh - var(--topbar-h) - 24px);
+    margin: 20px 0 20px;
+    background: #ffffff;
+    border: 1.5px solid var(--orange-border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 41, 66, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 40;
+    transition: width 0.2s ease;
+  }
+  .gemini-panel.wide {
+    --gemini-w: 540px;
+  }
+  .gemini-panel.collapsed {
+    display: none;
+  }
+
+  .gemini-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 60%, #4338ca 100%);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .gemini-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gemini-spark {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: rgba(255,255,255,0.16);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .gemini-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+  .gemini-sub {
+    font-size: 11px; opacity: 0.88; display: flex; align-items: center; gap: 5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .g-dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+    background: #fbbf24;
+  }
+  .g-dot.ready { background: #34d399; }
+
+  .gemini-hdr-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .g-icon-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .g-icon-btn:hover { background: rgba(255,255,255,0.26); border-color: rgba(255,255,255,0.4); color: #fff; }
+  .g-icon-btn.on { background: #f97316; border-color: #fb923c; }
+
+  .gemini-settings {
+    padding: 12px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+  .gemini-settings label {
+    display: block; font-weight: 700; color: var(--navy); margin-bottom: 4px; font-size: 12px;
+  }
+  .gemini-settings input, .gemini-settings select {
+    width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1;
+    border-radius: 9px; font-family: inherit; font-size: 12.5px; background: #fff;
+  }
+  .g-key-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .g-key-row input { flex: 1; }
+  .g-settings-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+
+  .gemini-context-bar {
+    padding: 8px 12px;
+    background: #fffaf5;
+    border-bottom: 1px solid #ffedd5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .g-ctx-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; font-weight: 600; color: var(--navy);
+    max-width: 100%;
+  }
+  .g-ctx-toggle input { accent-color: var(--orange); cursor: pointer; }
+  .g-ctx-label {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px;
+  }
+  .g-ext-btn {
+    padding: 4px 10px; font-size: 11.5px; font-weight: 700;
+    background: #fff; border: 1px solid var(--orange-border); color: var(--orange-dark);
+    border-radius: 999px; white-space: nowrap;
+  }
+  .g-ext-btn:hover { background: var(--orange-soft); border-color: var(--orange); }
+
+  .gemini-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fcfcfd;
+    scroll-behavior: smooth;
+  }
+  .g-msg {
+    max-width: 92%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.8px;
+    line-height: 1.62;
+    word-wrap: break-word;
+    position: relative;
+  }
+  .g-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    white-space: pre-wrap;
+  }
+  .g-msg.model {
+    align-self: flex-start;
+    background: #ffffff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+  }
+  .g-msg.system {
+    align-self: stretch;
+    max-width: 100%;
+    background: #eff6ff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+    font-size: 12.8px;
+  }
+  .g-msg.error {
+    align-self: stretch;
+    max-width: 100%;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 12.8px;
+  }
+  .g-msg-content p { margin: 0 0 7px; }
+  .g-msg-content p:last-child { margin-bottom: 0; }
+  .g-msg-content ul, .g-msg-content ol { margin: 4px 0 8px; padding-left: 20px; }
+  .g-msg-content li { margin-bottom: 3px; }
+  .g-msg-content h4 { margin: 8px 0 4px; font-size: 14px; color: var(--navy); }
+  .g-msg-content code {
+    background: #f1f5f9; padding: 1px 5px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em;
+  }
+  .g-msg-content pre {
+    background: #0f172a; color: #f8fafc; padding: 9px 11px;
+    border-radius: 9px; overflow-x: auto; font-size: 12.2px; margin: 6px 0;
+  }
+  .g-msg-content pre code { background: transparent; padding: 0; color: inherit; }
+  .g-msg-foot {
+    display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px;
+  }
+  .g-copy-mini {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b;
+  }
+  .g-copy-mini:hover { color: var(--navy); border-color: #cbd5e1; }
+
+  .g-typing {
+    display: inline-flex; align-items: center; gap: 5px; color: #475569; font-size: 13px; font-weight: 600;
+  }
+  .g-typing span {
+    width: 6px; height: 6px; border-radius: 50%; background: #2563eb;
+    animation: gBounce 1.1s infinite ease-in-out;
+  }
+  .g-typing span:nth-child(2) { animation-delay: 0.16s; }
+  .g-typing span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes gBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .gemini-quick-bar {
+    padding: 7px 10px 4px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .g-chip {
+    padding: 4px 10px;
+    font-size: 11.8px;
+    font-weight: 600;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: var(--navy-soft);
+  }
+  .g-chip:hover {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--orange-dark);
+  }
+
+  .gemini-input-wrap {
+    padding: 8px 10px 10px;
+    background: #fff;
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .gemini-input-wrap textarea {
+    flex: 1;
+    resize: none;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.45;
+    max-height: 110px;
+    min-height: 40px;
+    outline: none;
+  }
+  .gemini-input-wrap textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 2.5px rgba(37,99,235,0.12); }
+  .g-send-btn {
+    height: 40px;
+    padding: 0 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .g-send-btn:hover { filter: brightness(1.07); }
+  .g-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .gemini-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 75;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .gemini-fab.show { display: inline-flex; }
+  .gemini-fab:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  .gemini-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 85;
+  }
+  .gemini-backdrop.show { display: block; }
+
+  .ask-ai-inline-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 11px;
+    border: 1.5px dashed #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ask-ai-inline-btn:hover { background: #dbeafe; border-color: #2563eb; }
+
+  @media (max-width: 1023px) {
+    .app-shell { display: block; padding: 0 12px; }
+    .app-shell .container { margin: 16px auto 80px; }
+    .gemini-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      height: 100dvh;
+      width: min(420px, 100vw);
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      border-left: 1px solid var(--border);
+      z-index: 90;
+    }
+    .gemini-panel.wide { --gemini-w: min(420px, 100vw); width: min(420px, 100vw); }
+    .g-wide-btn { display: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -410,10 +782,12 @@
     <button onclick="changeFont(1)">A+</button>
     <button onclick="resetProgress()">Làm lại</button>
     <button id="btnAuth" onclick="openAuthModal()">Đăng nhập</button>
+    <button id="btnToggleGemini" class="btn-gemini" onclick="toggleGeminiPanel()">✨ Gemini</button>
     <button id="btnAdmin" class="btn-orange hidden" onclick="openAdminModal()">Quản trị</button>
   </div>
 </div>
 
+<div class="app-shell">
 <div class="container">
   <!-- VIEW 1: COURSE SELECTION LANDING (Sample Image 2) -->
   <div id="homeView">
@@ -477,6 +851,79 @@
     </div>
   </div>
 </div>
+
+
+  <!-- RIGHT SIDEBAR: GEMINI AI ASSISTANT -->
+  <aside id="geminiPanel" class="gemini-panel">
+    <div class="gemini-header">
+      <div class="gemini-title-wrap">
+        <div class="gemini-spark">✨</div>
+        <div style="min-width:0;">
+          <div class="gemini-title">Trợ lý Gemini</div>
+          <div class="gemini-sub">
+            <span id="gStatusDot" class="g-dot"></span>
+            <span id="gStatusText">Chưa nhập API Key</span>
+          </div>
+        </div>
+      </div>
+      <div class="gemini-hdr-actions">
+        <button id="gBtnSettings" class="g-icon-btn" onclick="toggleGeminiSettings()" title="Cài đặt API Key & Model">🔑 Key</button>
+        <button class="g-icon-btn g-wide-btn" onclick="toggleGeminiWide()" title="Mở rộng / Thu hẹp khung chat">⇔</button>
+        <button class="g-icon-btn" onclick="clearGeminiChat()" title="Làm mới hội thoại">🗑️</button>
+        <button class="g-icon-btn" onclick="toggleGeminiPanel(false)" title="Ẩn khung Gemini">✕</button>
+      </div>
+    </div>
+
+    <div id="geminiSettingsBox" class="gemini-settings hidden">
+      <label for="geminiApiKeyInput">Gemini API Key (lưu riêng trên trình duyệt máy này)</label>
+      <div class="g-key-row">
+        <input id="geminiApiKeyInput" type="password" placeholder="Dán key dạng AIzaSy..." autocomplete="off">
+        <button type="button" onclick="toggleKeyVisibility()" style="border-radius:9px;padding:4px 9px;">👁️</button>
+      </div>
+      <label for="geminiModelSelect">Model Gemini</label>
+      <select id="geminiModelSelect" onchange="onGeminiModelChange()">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Khuyên dùng - Nhanh &amp; Miễn phí)</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Siêu nhẹ - Hạn mức cao)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro (Chuyên sâu - Giải bài khó)</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng)</option>
+        <option value="custom">Tự nhập tên model...</option>
+      </select>
+      <input id="geminiCustomModel" class="hidden" style="margin-top:6px;" placeholder="Ví dụ: gemini-2.5-flash">
+      <div class="g-settings-actions">
+        <button class="btn-orange" style="padding:5px 13px;font-size:12px;" onclick="saveGeminiConfig()">Lưu cấu hình</button>
+        <button class="btn-danger" style="padding:5px 11px;font-size:12px;" onclick="deleteGeminiKey()">Xóa Key</button>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:11.5px;color:#2563eb;font-weight:700;text-decoration:none;margin-left:auto;">Lấy Key miễn phí ↗</a>
+      </div>
+      <div id="geminiCfgMsg" style="margin-top:6px;font-size:12px;color:#065f46;"></div>
+    </div>
+
+    <div class="gemini-context-bar">
+      <label class="g-ctx-toggle" title="Tự động gửi nội dung câu hỏi đang mở cho Gemini">
+        <input id="gAttachToggle" type="checkbox" checked onchange="updateGeminiContextChip()">
+        <span id="gContextText" class="g-ctx-label">📌 Chưa mở câu hỏi</span>
+      </label>
+      <button class="g-ext-btn" onclick="copyAndOpenGeminiWeb()" title="Copy câu hỏi hiện tại và mở trang gemini.google.com (không cần API Key)">📋 Mở web Gemini ↗</button>
+    </div>
+
+    <div id="geminiMessages" class="gemini-messages"></div>
+
+    <div class="gemini-quick-bar">
+      <button class="g-chip" onclick="askGeminiQuick('Giải thích thật dễ hiểu câu hỏi này giúp tôi: vì sao đáp án đúng là đúng, các đáp án còn lại sai ở điểm nào?')">💡 Giải thích kỹ</button>
+      <button class="g-chip" onclick="askGeminiQuick('Phân tích các từ vựng chuyên ngành tiếng Nhật và chữ Kanji quan trọng trong câu hỏi này (kèm cách đọc Hiragana và nghĩa tiếng Việt).')">🔤 Kanji &amp; Từ vựng</button>
+      <button class="g-chip" onclick="askGeminiQuick('Cho tôi mẹo nhớ nhanh kiến thức này và chỉ ra các bẫy đề thi hay lừa nhất.')">🧠 Mẹo nhớ &amp; Bẫy</button>
+      <button class="g-chip" onclick="askGeminiQuick('Giảng lại công thức hoặc nguyên lý kỹ thuật của câu này bằng ví dụ thực tế công trường dễ hình dung.')">📐 Công thức / Ví dụ</button>
+    </div>
+
+    <div class="gemini-input-wrap">
+      <textarea id="geminiInput" rows="1" placeholder="Hỏi Gemini về câu này hoặc bất kỳ điều gì... (Enter để gửi)" onkeydown="onGeminiKeyDown(event)" oninput="autoResizeGeminiInput(this)"></textarea>
+      <button id="gSendBtn" class="g-send-btn" onclick="sendGeminiMessage()">Gửi</button>
+    </div>
+  </aside>
+
+</div>
+
+<div id="geminiBackdrop" class="gemini-backdrop" onclick="toggleGeminiPanel(false)"></div>
+<button id="geminiFab" class="gemini-fab" onclick="toggleGeminiPanel(true)">✨ Hỏi Gemini</button>
 
 <!-- Flash / Quick Swipe Modal -->
 <div id="flashModal" class="modal-backdrop hidden">
@@ -731,6 +1178,7 @@ function goHome() {
   document.getElementById('btnHomeNav').classList.add('hidden');
   renderHomeCourses();
   updateGlobalStats();
+  updateGeminiContextChip();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -900,6 +1348,7 @@ function renderCurrentQuestion() {
   if (!filteredQuestions.length) {
     qArea.innerHTML = '<div class="card">Không có câu hỏi nào khớp với bộ lọc đang chọn.</div>';
     rArea.innerHTML = '';
+    updateGeminiContextChip();
     return;
   }
 
@@ -941,6 +1390,7 @@ function renderCurrentQuestion() {
         '<div class="mini-toggles">' +
           '<button class="mini-btn ' + (showGlobalFuri ? 'on' : '') + '" onclick="toggleGlobalFuri()">ふり</button>' +
           '<button class="mini-btn ' + (showGlobalVi ? 'on' : '') + '" onclick="toggleGlobalVi()">VI</button>' +
+          '<button class="mini-btn" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;font-weight:700;" onclick="askGeminiQuick(\'Giải thích thật dễ hiểu câu hỏi này giúp tôi: vì sao đáp án đúng là đúng, các đáp án khác sai ở đâu?\')">✨ Hỏi AI</button>' +
         '</div>' +
       '</div>' +
       '<div class="q-text ' + furiClass + '">' + renderRuby(q.questionJa) + '</div>' +
@@ -949,6 +1399,8 @@ function renderCurrentQuestion() {
       '<div class="options">' + optionsHtml + '</div>' +
       '<div class="quick-bar">' + quickBtns + '</div>' +
     '</div>';
+
+  updateGeminiContextChip();
 
   if (!isAnswered) {
     rArea.innerHTML = '';
@@ -986,6 +1438,7 @@ function renderCurrentQuestion() {
       '<div class="q-text ' + furiClass + '">' + renderRuby(q.explanationSummaryJa) + '</div>' +
       '<div class="vi-box vi-local ' + viHidden + '">' + escapeHtml(q.explanationSummaryVi) + '</div>' +
       detailsHtml +
+      '<button class="ask-ai-inline-btn" onclick="askGeminiQuick(\'Hãy giảng lại thật dễ hiểu câu này, phân tích bẫy đề thi và cho tôi mẹo nhớ nhanh!\')">✨ Chưa hiểu rõ? Hỏi Gemini giảng lại câu này</button>' +
     '</div>';
 }
 
@@ -1232,7 +1685,485 @@ function saveSettings() {
   document.getElementById('settingsMsg').textContent = 'Đã lưu cài đặt.';
 }
 
+
+/* ================= GEMINI SIDEBAR ASSISTANT ================= */
+const STORAGE_KEY_GEMINI = 'study_notes_gemini_cfg_v1';
+let geminiCfg = { apiKey: '', model: 'gemini-2.5-flash', customModel: '', openDesktop: true, wide: false };
+let geminiHistory = [];
+let geminiBusy = false;
+
+function syncTopbarHeight() {
+  const tb = document.querySelector('.topbar');
+  if (tb) {
+    document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+}
+
+function loadGeminiConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GEMINI) || 'null');
+    if (saved) geminiCfg = { ...geminiCfg, ...saved };
+  } catch (e) {}
+
+  document.getElementById('geminiApiKeyInput').value = geminiCfg.apiKey || '';
+  const presetModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-2.0-flash'];
+  const sel = document.getElementById('geminiModelSelect');
+  const customInp = document.getElementById('geminiCustomModel');
+  if (presetModels.includes(geminiCfg.model)) {
+    sel.value = geminiCfg.model;
+    customInp.classList.add('hidden');
+  } else {
+    sel.value = 'custom';
+    customInp.value = geminiCfg.model || '';
+    customInp.classList.remove('hidden');
+  }
+
+  const isDesktop = window.innerWidth >= 1024;
+  const shouldOpen = isDesktop ? (geminiCfg.openDesktop !== false) : false;
+  setGeminiOpenState(shouldOpen, false);
+  if (geminiCfg.wide && isDesktop) {
+    document.getElementById('geminiPanel').classList.add('wide');
+  }
+  updateGeminiStatusUI();
+  renderGeminiWelcome();
+  updateGeminiContextChip();
+}
+
+function getActiveGeminiModel() {
+  const sel = document.getElementById('geminiModelSelect').value;
+  if (sel === 'custom') {
+    return (document.getElementById('geminiCustomModel').value || '').trim() || 'gemini-2.5-flash';
+  }
+  return sel || 'gemini-2.5-flash';
+}
+
+function onGeminiModelChange() {
+  const isCustom = document.getElementById('geminiModelSelect').value === 'custom';
+  document.getElementById('geminiCustomModel').classList.toggle('hidden', !isCustom);
+}
+
+function toggleKeyVisibility() {
+  const inp = document.getElementById('geminiApiKeyInput');
+  inp.type = (inp.type === 'password') ? 'text' : 'password';
+}
+
+function toggleGeminiSettings(forceState) {
+  const box = document.getElementById('geminiSettingsBox');
+  const btn = document.getElementById('gBtnSettings');
+  const show = (typeof forceState === 'boolean') ? forceState : box.classList.contains('hidden');
+  box.classList.toggle('hidden', !show);
+  btn.classList.toggle('on', show);
+  if (show) {
+    document.getElementById('geminiCfgMsg').textContent = '';
+  }
+}
+
+function saveGeminiConfig() {
+  const key = (document.getElementById('geminiApiKeyInput').value || '').trim();
+  const model = getActiveGeminiModel();
+  geminiCfg.apiKey = key;
+  geminiCfg.model = model;
+  try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+  updateGeminiStatusUI();
+  const msg = document.getElementById('geminiCfgMsg');
+  msg.style.color = '#065f46';
+  msg.textContent = key ? ('Đã lưu API Key cục bộ (' + model + '). Sẵn sàng hỏi đáp!') : 'Đã lưu model (chưa có API Key).';
+  if (key) {
+    setTimeout(() => toggleGeminiSettings(false), 900);
+  }
+}
+
+function deleteGeminiKey() {
+  if (!confirm('Xóa Gemini API Key đã lưu trên trình duyệt này?')) return;
+  geminiCfg.apiKey = '';
+  document.getElementById('geminiApiKeyInput').value = '';
+  try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+  updateGeminiStatusUI();
+  const msg = document.getElementById('geminiCfgMsg');
+  msg.style.color = '#b91c1c';
+  msg.textContent = 'Đã xóa API Key khỏi trình duyệt này.';
+}
+
+function updateGeminiStatusUI() {
+  const dot = document.getElementById('gStatusDot');
+  const txt = document.getElementById('gStatusText');
+  if (geminiCfg.apiKey) {
+    dot.classList.add('ready');
+    txt.textContent = 'Sẵn sàng • ' + (geminiCfg.model || 'gemini-2.5-flash');
+  } else {
+    dot.classList.remove('ready');
+    txt.textContent = 'Chưa có API Key (bấm 🔑 Key)';
+  }
+}
+
+function setGeminiOpenState(open, persist) {
+  const panel = document.getElementById('geminiPanel');
+  const fab = document.getElementById('geminiFab');
+  const btnTop = document.getElementById('btnToggleGemini');
+  const backdrop = document.getElementById('geminiBackdrop');
+  const isMobile = window.innerWidth < 1024;
+
+  panel.classList.toggle('collapsed', !open);
+  fab.classList.toggle('show', !open);
+  btnTop.classList.toggle('inactive', !open);
+  backdrop.classList.toggle('show', open && isMobile);
+
+  if (persist && !isMobile) {
+    geminiCfg.openDesktop = open;
+    try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+  }
+  syncTopbarHeight();
+}
+
+function toggleGeminiPanel(forceState) {
+  const panel = document.getElementById('geminiPanel');
+  const isCurrentlyOpen = !panel.classList.contains('collapsed');
+  const next = (typeof forceState === 'boolean') ? forceState : !isCurrentlyOpen;
+  setGeminiOpenState(next, true);
+  if (next) {
+    setTimeout(() => {
+      const inp = document.getElementById('geminiInput');
+      if (inp && window.innerWidth >= 1024) inp.focus();
+    }, 120);
+  }
+}
+
+function toggleGeminiWide() {
+  const panel = document.getElementById('geminiPanel');
+  const nowWide = panel.classList.toggle('wide');
+  geminiCfg.wide = nowWide;
+  try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+}
+
+function getCurrentQuestionObj() {
+  if (!selectedCourse || !filteredQuestions || !filteredQuestions.length) return null;
+  return filteredQuestions[currentIndex] || null;
+}
+
+function updateGeminiContextChip() {
+  const el = document.getElementById('gContextText');
+  const chk = document.getElementById('gAttachToggle');
+  if (!el || !chk) return;
+  const q = getCurrentQuestionObj();
+  if (!q) {
+    el.textContent = '📌 Hỏi tự do (chưa mở câu hỏi)';
+    return;
+  }
+  if (!chk.checked) {
+    el.textContent = '📌 Đang tắt gửi kèm câu hỏi';
+    return;
+  }
+  const shortMeta = (q.meta || '').replace(/1級管工事施工管理技士試験\s*/, '');
+  el.textContent = '📌 Câu ' + (currentIndex + 1) + ': ' + (shortMeta || q.id);
+}
+
+function stripFuriganaForPrompt(text) {
+  return String(text || '').replace(/([一-龯々ヶ]+)\(([ぁ-んァ-ヶー]+)\)/g, '$1($2)');
+}
+
+function buildCurrentQuestionContextText(q) {
+  if (!q) return '';
+  const isMulti = !!(q.multiSelect && Array.isArray(q.correctIndices));
+  const correctText = isMulti
+    ? q.correctIndices.map(i => (i + 1)).join(', ')
+    : String((q.correctIndex !== undefined ? q.correctIndex : 0) + 1);
+  const optsText = (q.options || []).map((o, i) =>
+    '  ' + (i + 1) + '. ' + stripFuriganaForPrompt(o.ja) + (o.vi ? ' [' + o.vi + ']' : '')
+  ).join('\n');
+  const detailsText = (q.explanationDetails || []).map(d =>
+    '  - ' + d.title + ' (' + d.mark + '): ' + (d.vi || stripFuriganaForPrompt(d.ja))
+  ).join('\n');
+
+  let parts = [
+    '[NGỮ CẢNH CÂU HỎI ĐANG HỌC]',
+    'Đề bài: ' + (q.meta || q.subject || ''),
+    'Câu hỏi (JP): ' + stripFuriganaForPrompt(q.questionJa),
+    q.questionVi ? ('Dịch (VI): ' + q.questionVi) : '',
+    q.svg ? '(Lưu ý: Câu hỏi gốc có kèm sơ đồ/biểu đồ hình vẽ)' : '',
+    'Các phương án:\n' + optsText,
+    'Đáp án đúng: ' + correctText,
+    q.explanationSummaryVi ? ('Tóm tắt giải thích: ' + q.explanationSummaryVi) : '',
+    detailsText ? ('Chi tiết các phương án:\n' + detailsText) : ''
+  ];
+  return parts.filter(Boolean).join('\n');
+}
+
+function renderGeminiWelcome() {
+  const box = document.getElementById('geminiMessages');
+  if (!box) return;
+  geminiHistory = [];
+  const hasKey = !!geminiCfg.apiKey;
+  box.innerHTML =
+    '<div class="g-msg system">' +
+      '<b>👋 Xin chào! Trợ lý Gemini đã sẵn sàng ngay bên cạnh trang ôn thi.</b><br>' +
+      (hasKey
+        ? 'Bạn có thể bấm nhanh các nút gợi ý bên dưới (<b>Giải thích kỹ</b>, <b>Kanji</b>, <b>Mẹo nhớ</b>...) hoặc gõ câu hỏi bất kỳ — hệ thống tự đính kèm câu đề bạn đang mở!'
+        : '<b>2 cách dùng ngay:</b><br>' +
+          '• <b>Cách 1 (Chat trực tiếp tại đây):</b> Bấm nút <b>🔑 Key</b> góc trên → dán Gemini API Key miễn phí (từ Google AI Studio, chỉ lưu trên máy bạn).<br>' +
+          '• <b>Cách 2 (Không cần Key):</b> Bấm nút <b>📋 Mở web Gemini ↗</b> để tự copy trọn câu đang mở sang trang Gemini chính thức.'
+      ) +
+    '</div>';
+}
+
+function clearGeminiChat() {
+  renderGeminiWelcome();
+}
+
+function renderSimpleMarkdown(md) {
+  let text = escapeHtml(md || '');
+  // Fenced code blocks
+  const codeBlocks = [];
+  text = text.replace(/```([\s\S]*?)```/g, (_, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push('<pre><code>' + code.replace(/^\w*\n/, '') + '</code></pre>');
+    return '@@CODEBLOCK_' + idx + '@@';
+  });
+  // Inline code
+  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  // Bold & Italic
+  text = text.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+
+  const lines = text.split('\n');
+  let out = [];
+  let inUl = false;
+  let inOl = false;
+
+  function closeLists() {
+    if (inUl) { out.push('</ul>'); inUl = false; }
+    if (inOl) { out.push('</ol>'); inOl = false; }
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) {
+      closeLists();
+      continue;
+    }
+    if (/^@@CODEBLOCK_\d+@@$/.test(line)) {
+      closeLists();
+      out.push(line);
+      continue;
+    }
+    const hMatch = line.match(/^#{1,4}\s+(.+)$/);
+    if (hMatch) {
+      closeLists();
+      out.push('<h4>' + hMatch[1] + '</h4>');
+      continue;
+    }
+    const ulMatch = line.match(/^[-*•]\s+(.+)$/);
+    if (ulMatch) {
+      if (inOl) { out.push('</ol>'); inOl = false; }
+      if (!inUl) { out.push('<ul>'); inUl = true; }
+      out.push('<li>' + ulMatch[1] + '</li>');
+      continue;
+    }
+    const olMatch = line.match(/^\d+\.\s+(.+)$/);
+    if (olMatch) {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (!inOl) { out.push('<ol>'); inOl = true; }
+      out.push('<li>' + olMatch[1] + '</li>');
+      continue;
+    }
+    closeLists();
+    out.push('<p>' + line + '</p>');
+  }
+  closeLists();
+
+  let html = out.join('');
+  codeBlocks.forEach((blk, idx) => {
+    html = html.replace('@@CODEBLOCK_' + idx + '@@', blk);
+  });
+  return html;
+}
+
+function appendGeminiMsg(role, content, rawCopyText) {
+  const box = document.getElementById('geminiMessages');
+  const div = document.createElement('div');
+  div.className = 'g-msg ' + role;
+  if (role === 'user') {
+    div.textContent = content;
+  } else if (role === 'model') {
+    div.innerHTML =
+      '<div class="g-msg-content">' + renderSimpleMarkdown(content) + '</div>' +
+      '<div class="g-msg-foot"><button class="g-copy-mini" onclick="copyTextQuick(this)">📋 Chép</button></div>';
+    div.dataset.raw = rawCopyText || content;
+  } else {
+    div.innerHTML = content;
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function copyTextQuick(btn) {
+  const msgEl = btn.closest('.g-msg');
+  const raw = msgEl ? (msgEl.dataset.raw || msgEl.innerText) : '';
+  if (navigator.clipboard && raw) {
+    navigator.clipboard.writeText(raw).then(() => {
+      const old = btn.textContent;
+      btn.textContent = '✓ Đã chép';
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }).catch(() => {});
+  }
+}
+
+function autoResizeGeminiInput(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(110, Math.max(40, el.scrollHeight)) + 'px';
+}
+
+function onGeminiKeyDown(ev) {
+  if (ev.key === 'Enter' && !ev.shiftKey) {
+    ev.preventDefault();
+    sendGeminiMessage();
+  }
+}
+
+function copyAndOpenGeminiWeb(customPrompt) {
+  const q = getCurrentQuestionObj();
+  const typed = (customPrompt || document.getElementById('geminiInput').value || '').trim();
+  const promptText = typed || 'Hãy giải thích chi tiết, dễ hiểu câu hỏi thi dưới đây bằng tiếng Việt, phân tích từ vựng chuyên ngành tiếng Nhật quan trọng và chỉ rõ vì sao đáp án đúng là đúng.';
+  const ctx = (document.getElementById('gAttachToggle').checked && q) ? buildCurrentQuestionContextText(q) : '';
+  const fullClip = ctx ? (ctx + '\n\n[YÊU CẦU]\n' + promptText) : promptText;
+
+  const doneNotify = (copied) => {
+    appendGeminiMsg('system',
+      (copied ? '✅ <b>Đã copy sẵn nội dung câu hỏi &amp; yêu cầu!</b> ' : 'ℹ️ ') +
+      'Đang mở <b>gemini.google.com</b> — bạn chỉ cần bấm <b>Ctrl + V</b> (hoặc Dán) rồi Enter.'
+    );
+    window.open('https://gemini.google.com/app', '_blank', 'noopener');
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullClip).then(() => doneNotify(true)).catch(() => doneNotify(false));
+  } else {
+    doneNotify(false);
+  }
+}
+
+function askGeminiQuick(promptText) {
+  setGeminiOpenState(true, true);
+  if (!geminiCfg.apiKey) {
+    document.getElementById('geminiInput').value = promptText;
+    autoResizeGeminiInput(document.getElementById('geminiInput'));
+    toggleGeminiSettings(true);
+    appendGeminiMsg('system',
+      '🔑 Bạn chưa nhập <b>Gemini API Key</b> để chat trực tiếp tại khung này.<br>' +
+      'Bạn có thể dán Key ở ô phía trên, hoặc bấm nút dưới để copy câu hỏi và mở thẳng trang Gemini:<br>' +
+      '<button class="g-ext-btn" style="margin-top:6px;" onclick="copyAndOpenGeminiWeb()">📋 Copy câu này &amp; Mở gemini.google.com ↗</button>'
+    );
+    return;
+  }
+  sendGeminiMessage(promptText);
+}
+
+async function sendGeminiMessage(overridePrompt) {
+  if (geminiBusy) return;
+  const inp = document.getElementById('geminiInput');
+  const userText = (typeof overridePrompt === 'string' ? overridePrompt : inp.value).trim();
+  if (!userText) return;
+
+  if (!geminiCfg.apiKey) {
+    toggleGeminiSettings(true);
+    appendGeminiMsg('system',
+      '🔑 Chưa có <b>Gemini API Key</b>. Hãy dán Key miễn phí ở khung cài đặt phía trên để chat ngay tại đây, hoặc dùng nút dưới:<br>' +
+      '<button class="g-ext-btn" style="margin-top:6px;" onclick="copyAndOpenGeminiWeb()">📋 Copy &amp; Mở gemini.google.com ↗</button>'
+    );
+    return;
+  }
+
+  if (typeof overridePrompt !== 'string') {
+    inp.value = '';
+    autoResizeGeminiInput(inp);
+  }
+
+  const attachOn = document.getElementById('gAttachToggle').checked;
+  const q = attachOn ? getCurrentQuestionObj() : null;
+  const ctxText = q ? buildCurrentQuestionContextText(q) : '';
+  const apiPrompt = ctxText ? (ctxText + '\n\n[CÂU HỎI CỦA NGƯỜI HỌC]\n' + userText) : userText;
+
+  appendGeminiMsg('user', userText);
+  const typingEl = appendGeminiMsg('model', '');
+  typingEl.innerHTML = '<div class="g-typing">Gemini đang trả lời <span></span><span></span><span></span></div>';
+
+  geminiBusy = true;
+  document.getElementById('gSendBtn').disabled = true;
+
+  const model = geminiCfg.model || 'gemini-2.5-flash';
+  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+    encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(geminiCfg.apiKey);
+
+  // Keep last 8 turns to control token size
+  const recentHistory = geminiHistory.slice(-8);
+  const contents = recentHistory.concat([{ role: 'user', parts: [{ text: apiPrompt }] }]);
+
+  const payload = {
+    systemInstruction: {
+      parts: [{
+        text: 'Bạn là gia sư chuyên luyện thi chứng chỉ kỹ sư xây dựng/cơ điện Nhật Bản (đặc biệt là 1級管工事施工管理技士, 2級建築士). ' +
+              'Trả lời bằng tiếng Việt rõ ràng, trực quan, ngắn gọn dễ hiểu, giữ kèm thuật ngữ tiếng Nhật và cách đọc Hiragana trong ngoặc khi hữu ích, ' +
+              'chỉ ra bản chất kỹ thuật, mẹo nhớ nhanh và bẫy hay gặp trong đề thi.'
+      }]
+    },
+    contents: contents,
+    generationConfig: {
+      temperature: 0.4,
+      maxOutputTokens: 2048
+    }
+  };
+
+  try {
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+      throw new Error(errMsg);
+    }
+
+    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+    const reply = parts.map(p => p.text || '').join('').trim();
+    if (!reply) throw new Error('Gemini không trả về nội dung (có thể bị giới hạn an toàn hoặc hết hạn mức).');
+
+    typingEl.remove();
+    appendGeminiMsg('model', reply, reply);
+
+    // Save compact history (keep userText short in history to avoid repeating huge context every turn)
+    geminiHistory.push({ role: 'user', parts: [{ text: q ? ('[Câu ' + q.id + '] ' + userText) : userText }] });
+    geminiHistory.push({ role: 'model', parts: [{ text: reply }] });
+  } catch (err) {
+    typingEl.remove();
+    let hint = '';
+    const msg = String(err && err.message ? err.message : err);
+    if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid') || msg.includes('400') || msg.includes('403')) {
+      hint = '<br>👉 Kiểm tra lại <b>API Key</b> trong nút <b>🔑 Key</b>.';
+    } else if (msg.includes('429') || msg.toLowerCase().includes('quota') || msg.toLowerCase().includes('rate')) {
+      hint = '<br>👉 Bạn vừa chạm giới hạn lượt/phút miễn phí — chờ 30 giây hoặc đổi sang model <b>gemini-2.5-flash-lite</b> trong mục <b>🔑 Key</b>.';
+    } else if (msg.includes('404') || msg.toLowerCase().includes('not found')) {
+      hint = '<br>👉 Model đang chọn không khả dụng — đổi sang <b>gemini-2.5-flash</b> trong mục <b>🔑 Key</b>.';
+    } else if (msg.toLowerCase().includes('failed to fetch')) {
+      hint = '<br>👉 Không kết nối được máy chủ Google API (có thể mất mạng hoặc mạng công ty chặn).';
+    }
+    appendGeminiMsg('error',
+      '<b>Lỗi kết nối Gemini:</b> ' + escapeHtml(msg) + hint +
+      '<br><button class="g-ext-btn" style="margin-top:6px;" onclick="copyAndOpenGeminiWeb()">📋 Copy câu này &amp; Mở gemini.google.com ↗</button>'
+    );
+  } finally {
+    geminiBusy = false;
+    document.getElementById('gSendBtn').disabled = false;
+  }
+}
+
+window.addEventListener('resize', syncTopbarHeight);
+
 initData();
+syncTopbarHeight();
+loadGeminiConfig();
 </script>
 </body>
 </html>
