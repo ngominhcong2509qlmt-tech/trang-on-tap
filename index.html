@@ -610,6 +610,106 @@
     border-radius: 9px; overflow-x: auto; font-size: 12.2px; margin: 6px 0;
   }
   .g-msg-content pre code { background: transparent; padding: 0; color: inherit; }
+  .g-msg-content hr.g-hr {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 10px 0;
+  }
+  .g-msg-content blockquote.g-quote {
+    margin: 6px 0;
+    padding: 6px 10px;
+    border-left: 3px solid var(--orange);
+    background: #fffaf5;
+    border-radius: 6px;
+    color: var(--navy-soft);
+  }
+  .g-table-wrap {
+    overflow-x: auto;
+    margin: 8px 0;
+  }
+  .g-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.6px;
+  }
+  .g-table th, .g-table td {
+    border: 1px solid #e2e8f0;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  .g-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .g-math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em;
+    color: #0f172a;
+    padding: 0 1px;
+  }
+  .g-math-block {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.08em;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 8px 0;
+    text-align: center;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  .g-math-rm {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    font-style: normal;
+    font-size: 0.93em;
+  }
+  .g-math sup, .g-math-block sup {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+  }
+  .g-math sub, .g-math-block sub {
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: sub;
+  }
+  .g-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .g-frac-num {
+    border-bottom: 1.2px solid currentColor;
+    padding: 0 3px 1px;
+    text-align: center;
+  }
+  .g-frac-den {
+    padding: 1px 3px 0;
+    text-align: center;
+  }
+  .g-sqrt {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .g-sqrt-sign {
+    font-size: 1.06em;
+    margin-right: 1px;
+  }
+  .g-sqrt-body {
+    border-top: 1.2px solid currentColor;
+    padding: 0 2px;
+  }
+  .g-overline {
+    text-decoration: overline;
+  }
   .g-msg-foot {
     display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px;
   }
@@ -2027,18 +2127,320 @@ function clearGeminiChat() {
   renderGeminiWelcome();
 }
 
+const LATEX_SYMBOLS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε',
+  zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ', iota: 'ι', kappa: 'κ',
+  lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', varpi: 'ϖ',
+  rho: 'ρ', varrho: 'ϱ', sigma: 'σ', varsigma: 'ς', tau: 'τ', upsilon: 'υ',
+  phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
+  Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+  ell: 'ℓ', cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', ast: '∗', star: '⋆',
+  le: '≤', leq: '≤', leqq: '≦', ge: '≥', geq: '≥', geqq: '≧',
+  neq: '≠', ne: '≠', approx: '≈', simeq: '≃', equiv: '≡', propto: '∝', sim: '∼',
+  ll: '≪', gg: '≫', infty: '∞', partial: '∂', nabla: '∇',
+  sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮',
+  circ: '°', degree: '°', celsius: '℃', ohm: 'Ω', micro: 'µ',
+  to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒', Leftarrow: '⇐',
+  leftrightarrow: '↔', Leftrightarrow: '⇔', iff: '⇔', mapsto: '↦',
+  therefore: '∴', because: '∵', dots: '…', ldots: '…', cdots: '⋯',
+  angle: '∠', perp: '⊥', parallel: '∥', in: '∈', notin: '∉',
+  subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', forall: '∀', exists: '∃',
+  prime: '′', bullet: '•', triangle: '△', square: '□'
+};
+
+const LATEX_FUNCS = {
+  sin: 1, cos: 1, tan: 1, cot: 1, sec: 1, csc: 1,
+  arcsin: 1, arccos: 1, arctan: 1, sinh: 1, cosh: 1, tanh: 1,
+  log: 1, ln: 1, exp: 1, max: 1, min: 1, lim: 1, sup: 1, inf: 1, det: 1
+};
+
+function readLatexArg(src, state) {
+  const n = src.length;
+  while (state.pos < n && /\s/.test(src[state.pos])) state.pos++;
+  if (state.pos >= n) return '';
+  if (src[state.pos] === '{') {
+    state.pos++;
+    let depth = 1;
+    let out = '';
+    while (state.pos < n && depth > 0) {
+      const ch = src[state.pos];
+      if (ch === '\\' && state.pos + 1 < n) {
+        out += ch + src[state.pos + 1];
+        state.pos += 2;
+        continue;
+      }
+      if (ch === '{') {
+        depth++;
+        out += ch;
+        state.pos++;
+      } else if (ch === '}') {
+        depth--;
+        if (depth > 0) out += ch;
+        state.pos++;
+      } else {
+        out += ch;
+        state.pos++;
+      }
+    }
+    return out;
+  }
+  if (src[state.pos] === '\\') {
+    state.pos++;
+    if (state.pos >= n) return '';
+    if (/[a-zA-Z]/.test(src[state.pos])) {
+      let cmd = '\\';
+      while (state.pos < n && /[a-zA-Z]/.test(src[state.pos])) {
+        cmd += src[state.pos++];
+      }
+      return cmd;
+    }
+    return '\\' + src[state.pos++];
+  }
+  return src[state.pos++];
+}
+
+function readOptionalBracketArg(src, state) {
+  const n = src.length;
+  let saved = state.pos;
+  while (state.pos < n && /\s/.test(src[state.pos])) state.pos++;
+  if (state.pos >= n || src[state.pos] !== '[') {
+    state.pos = saved;
+    return null;
+  }
+  state.pos++;
+  let out = '';
+  while (state.pos < n && src[state.pos] !== ']') {
+    out += src[state.pos++];
+  }
+  if (state.pos < n && src[state.pos] === ']') state.pos++;
+  return out;
+}
+
+function latexToHtml(tex) {
+  const src = String(tex || '');
+  const n = src.length;
+  const state = { pos: 0 };
+  let out = '';
+
+  while (state.pos < n) {
+    const ch = src[state.pos];
+
+    if (ch === '\\') {
+      state.pos++;
+      if (state.pos >= n) break;
+      const next = src[state.pos];
+
+      if (next === '\\') {
+        out += '<br>';
+        state.pos++;
+        continue;
+      }
+      if (next === ',' || next === ';' || next === ':') {
+        out += '&thinsp;';
+        state.pos++;
+        continue;
+      }
+      if (next === '!') {
+        state.pos++;
+        continue;
+      }
+      if (next === ' ') {
+        out += ' ';
+        state.pos++;
+        continue;
+      }
+      if ('{}%$_&#|'.indexOf(next) !== -1) {
+        out += escapeHtml(next);
+        state.pos++;
+        continue;
+      }
+      if (!/[a-zA-Z]/.test(next)) {
+        out += escapeHtml(next);
+        state.pos++;
+        continue;
+      }
+
+      let cmd = '';
+      while (state.pos < n && /[a-zA-Z]/.test(src[state.pos])) {
+        cmd += src[state.pos++];
+      }
+
+      if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
+        const num = readLatexArg(src, state);
+        const den = readLatexArg(src, state);
+        out += '<span class="g-frac"><span class="g-frac-num">' + latexToHtml(num) +
+          '</span><span class="g-frac-den">' + latexToHtml(den) + '</span></span>';
+      } else if (cmd === 'sqrt') {
+        const idxArg = readOptionalBracketArg(src, state);
+        const bodyArg = readLatexArg(src, state);
+        out += (idxArg ? '<sup>' + latexToHtml(idxArg) + '</sup>' : '') +
+          '<span class="g-sqrt"><span class="g-sqrt-sign">√</span><span class="g-sqrt-body">' +
+          latexToHtml(bodyArg) + '</span></span>';
+      } else if (cmd === 'text' || cmd === 'mathrm' || cmd === 'textrm' || cmd === 'operatorname' || cmd === 'mbox' || cmd === 'rm') {
+        const arg = readLatexArg(src, state);
+        out += '<span class="g-math-rm">' + escapeHtml(arg) + '</span>';
+      } else if (cmd === 'mathbf' || cmd === 'boldsymbol' || cmd === 'bm' || cmd === 'textbf') {
+        const arg = readLatexArg(src, state);
+        out += '<b>' + latexToHtml(arg) + '</b>';
+      } else if (cmd === 'overline' || cmd === 'bar') {
+        const arg = readLatexArg(src, state);
+        out += '<span class="g-overline">' + latexToHtml(arg) + '</span>';
+      } else if (cmd === 'left' || cmd === 'right' || cmd === 'big' || cmd === 'Big' || cmd === 'bigg' || cmd === 'Bigg') {
+        while (state.pos < n && /\s/.test(src[state.pos])) state.pos++;
+        if (state.pos < n && src[state.pos] === '.') state.pos++;
+      } else if (cmd === 'quad') {
+        out += '&emsp;';
+      } else if (cmd === 'qquad') {
+        out += '&emsp;&emsp;';
+      } else if (cmd === 'displaystyle' || cmd === 'textstyle' || cmd === 'scriptstyle' || cmd === 'limits' || cmd === 'nolimits') {
+        // layout hint only
+      } else if (Object.prototype.hasOwnProperty.call(LATEX_SYMBOLS, cmd)) {
+        out += LATEX_SYMBOLS[cmd];
+      } else if (Object.prototype.hasOwnProperty.call(LATEX_FUNCS, cmd)) {
+        out += '<span class="g-math-rm">' + cmd + '</span>';
+      } else {
+        out += escapeHtml(cmd);
+      }
+      continue;
+    }
+
+    if (ch === '^') {
+      state.pos++;
+      const arg = readLatexArg(src, state);
+      const t = arg.trim();
+      if (t === '\\circ' || t === 'circ') {
+        out += '°';
+      } else {
+        out += '<sup>' + latexToHtml(arg) + '</sup>';
+      }
+      continue;
+    }
+
+    if (ch === '_') {
+      state.pos++;
+      const arg = readLatexArg(src, state);
+      out += '<sub>' + latexToHtml(arg) + '</sub>';
+      continue;
+    }
+
+    if (ch === '{') {
+      const inner = readLatexArg(src, state);
+      out += latexToHtml(inner);
+      continue;
+    }
+
+    if (ch === '}') {
+      state.pos++;
+      continue;
+    }
+
+    if (ch === '~') {
+      out += '&nbsp;';
+      state.pos++;
+      continue;
+    }
+
+    out += escapeHtml(ch);
+    state.pos++;
+  }
+
+  return out;
+}
+
+function extractInlineDollarMath(src, pushToken) {
+  let out = '';
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    if (src[i] === '\\' && i + 1 < n && src[i + 1] === '$') {
+      out += '$';
+      i += 2;
+      continue;
+    }
+    if (src[i] === '$' && src[i + 1] !== '$') {
+      // Scan on the same line for matching closing $
+      let j = i + 1;
+      let found = -1;
+      while (j < n && src[j] !== '\n') {
+        if (src[j] === '\\' && j + 1 < n) {
+          j += 2;
+          continue;
+        }
+        if (src[j] === '$' && src[j + 1] !== '$') {
+          const inner = src.slice(i + 1, j);
+          const trimmed = inner.trim();
+          const hasMathHint = /[\\^_=<>]/.test(inner);
+          const tightEnds = inner.length > 0 && !/\s/.test(inner[0]) && !/\s/.test(inner[inner.length - 1]);
+          if (trimmed.length > 0 && (tightEnds || hasMathHint)) {
+            found = j;
+            break;
+          }
+        }
+        j++;
+      }
+      if (found !== -1) {
+        const innerTex = src.slice(i + 1, found).trim();
+        out += pushToken('<span class="g-math">' + latexToHtml(innerTex) + '</span>', false);
+        i = found + 1;
+        continue;
+      }
+    }
+    out += src[i];
+    i++;
+  }
+  return out;
+}
+
 function renderSimpleMarkdown(md) {
-  let text = escapeHtml(md || '');
-  const codeBlocks = [];
+  let text = String(md || '').replace(/\r\n/g, '\n');
+  const tokens = [];
+
+  function pushToken(htmlStr, isBlock) {
+    const idx = tokens.length;
+    tokens.push({ html: htmlStr, isBlock: !!isBlock });
+    return isBlock ? ('\n@@TOK_' + idx + '@@\n') : ('@@TOK_' + idx + '@@');
+  }
+
+  // 1. Fenced code blocks
   text = text.replace(/```([\s\S]*?)```/g, (_, code) => {
-    const idx = codeBlocks.length;
-    codeBlocks.push('<pre><code>' + code.replace(/^\w*\n/, '') + '</code></pre>');
-    return '@@CODEBLOCK_' + idx + '@@';
+    const cleaned = code.replace(/^[a-zA-Z0-9_-]*\n/, '');
+    return pushToken('<pre><code>' + escapeHtml(cleaned) + '</code></pre>', true);
   });
-  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+
+  // 2. Inline code
+  text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+    return pushToken('<code>' + escapeHtml(code) + '</code>', false);
+  });
+
+  // 3. Display math: $$...$$ and \[...\]
+  text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+    return pushToken('<div class="g-math-block">' + latexToHtml(tex.trim()) + '</div>', true);
+  });
+  text = text.replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => {
+    return pushToken('<div class="g-math-block">' + latexToHtml(tex.trim()) + '</div>', true);
+  });
+
+  // 4. Inline math: \(...\) and $...$
+  text = text.replace(/\\\((.+?)\\\)/g, (_, tex) => {
+    return pushToken('<span class="g-math">' + latexToHtml(tex.trim()) + '</span>', false);
+  });
+  text = extractInlineDollarMath(text, pushToken);
+
+  // 5. Escape remaining plain text
+  text = escapeHtml(text);
+
+  // 6. Safety fallback for any bare LaTeX commands accidentally left without $ delimiters
+  text = text.replace(/\\(alpha|beta|gamma|delta|epsilon|eta|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|ell|cdot|times|div|pm|leq|le|geq|ge|neq|approx|propto|infty|rightarrow|Rightarrow|leftrightarrow|Leftrightarrow)\b/g,
+    (_, cmd) => LATEX_SYMBOLS[cmd] || cmd
+  );
+
+  // 7. Inline Markdown emphasis
   text = text.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
   text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+  text = text.replace(/~~([^~\n]+)~~/g, '<s>$1</s>');
 
+  // 8. Block-level parsing (hr, headings, blockquotes, tables, lists, paragraphs)
   const lines = text.split('\n');
   let out = [];
   let inUl = false;
@@ -2049,23 +2451,68 @@ function renderSimpleMarkdown(md) {
     if (inOl) { out.push('</ol>'); inOl = false; }
   }
 
+  function isTableSepLine(l) {
+    return /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(l);
+  }
+
+  function splitTableRow(l) {
+    return l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) {
       closeLists();
       continue;
     }
-    if (/^@@CODEBLOCK_\d+@@$/.test(line)) {
+
+    const tokOnly = line.match(/^@@TOK_(\d+)@@$/);
+    if (tokOnly && tokens[Number(tokOnly[1])] && tokens[Number(tokOnly[1])].isBlock) {
       closeLists();
       out.push(line);
       continue;
     }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+      closeLists();
+      out.push('<hr class="g-hr">');
+      continue;
+    }
+
+    // Markdown table
+    if (line.indexOf('|') !== -1 && i + 1 < lines.length && isTableSepLine(lines[i + 1].trim())) {
+      closeLists();
+      const headers = splitTableRow(line);
+      i += 2;
+      let rowsHtml = '';
+      while (i < lines.length && lines[i].trim().indexOf('|') !== -1) {
+        const cells = splitTableRow(lines[i].trim());
+        rowsHtml += '<tr>' + cells.map(c => '<td>' + c + '</td>').join('') + '</tr>';
+        i++;
+      }
+      i--;
+      out.push(
+        '<div class="g-table-wrap"><table class="g-table"><thead><tr>' +
+        headers.map(h => '<th>' + h + '</th>').join('') +
+        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
+      );
+      continue;
+    }
+
     const hMatch = line.match(/^#{1,4}\s+(.+)$/);
     if (hMatch) {
       closeLists();
       out.push('<h4>' + hMatch[1] + '</h4>');
       continue;
     }
+
+    const bqMatch = line.match(/^&gt;\s?(.*)$/);
+    if (bqMatch) {
+      closeLists();
+      out.push('<blockquote class="g-quote">' + bqMatch[1] + '</blockquote>');
+      continue;
+    }
+
     const ulMatch = line.match(/^[-*•]\s+(.+)$/);
     if (ulMatch) {
       if (inOl) { out.push('</ol>'); inOl = false; }
@@ -2073,6 +2520,7 @@ function renderSimpleMarkdown(md) {
       out.push('<li>' + ulMatch[1] + '</li>');
       continue;
     }
+
     const olMatch = line.match(/^\d+\.\s+(.+)$/);
     if (olMatch) {
       if (inUl) { out.push('</ul>'); inUl = false; }
@@ -2080,16 +2528,16 @@ function renderSimpleMarkdown(md) {
       out.push('<li>' + olMatch[1] + '</li>');
       continue;
     }
+
     closeLists();
     out.push('<p>' + line + '</p>');
   }
   closeLists();
 
-  let htmlOut = out.join('');
-  codeBlocks.forEach((blk, idx) => {
-    htmlOut = htmlOut.replace('@@CODEBLOCK_' + idx + '@@', blk);
+  return out.join('').replace(/@@TOK_(\d+)@@/g, (_, idx) => {
+    const t = tokens[Number(idx)];
+    return t ? t.html : '';
   });
-  return htmlOut;
 }
 
 function appendGeminiMsg(role, content, rawCopyText) {
