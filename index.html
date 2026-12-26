@@ -298,7 +298,7 @@
     border-left: 3.5px solid var(--orange); border-radius: 8px;
     color: var(--navy-soft); font-size: 0.94em; white-space: pre-line;
   }
-  ruby rt { font-size: 0.62em; color: #64748b; font-weight: 400; }
+  ruby rt { font-size: 0.62em; color: #64748b; font-weight: 400; user-select: none; -webkit-user-select: none; }
   .no-furi rt { display: none; }
 
   .options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -880,17 +880,18 @@
         <input id="geminiApiKeyInput" type="password" placeholder="Dán key dạng AIzaSy..." autocomplete="off">
         <button type="button" onclick="toggleKeyVisibility()" style="border-radius:9px;padding:4px 9px;">👁️</button>
       </div>
-      <label for="geminiModelSelect">Model Gemini</label>
+      <label for="geminiModelSelect">Model Gemini (tự động đổi nếu model cũ ngừng hỗ trợ)</label>
       <select id="geminiModelSelect" onchange="onGeminiModelChange()">
-        <option value="gemini-2.5-flash">gemini-2.5-flash (Khuyên dùng - Nhanh &amp; Miễn phí)</option>
-        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Siêu nhẹ - Hạn mức cao)</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro (Chuyên sâu - Giải bài khó)</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Khuyên dùng - Nhanh &amp; Miễn phí)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash (Cân bằng - Giải thích kỹ)</option>
+        <option value="gemini-3.5-pro">gemini-3.5-pro (Chuyên sâu - Bài khó)</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Dự phòng nhẹ)</option>
         <option value="custom">Tự nhập tên model...</option>
       </select>
-      <input id="geminiCustomModel" class="hidden" style="margin-top:6px;" placeholder="Ví dụ: gemini-2.5-flash">
+      <input id="geminiCustomModel" class="hidden" style="margin-top:6px;" placeholder="Ví dụ: gemini-3.5-flash-lite">
       <div class="g-settings-actions">
         <button class="btn-orange" style="padding:5px 13px;font-size:12px;" onclick="saveGeminiConfig()">Lưu cấu hình</button>
+        <button type="button" style="padding:5px 10px;font-size:12px;" onclick="refreshAvailableGeminiModels()">🔄 Quét model</button>
         <button class="btn-danger" style="padding:5px 11px;font-size:12px;" onclick="deleteGeminiKey()">Xóa Key</button>
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:11.5px;color:#2563eb;font-weight:700;text-decoration:none;margin-left:auto;">Lấy Key miễn phí ↗</a>
       </div>
@@ -1688,7 +1689,16 @@ function saveSettings() {
 
 /* ================= GEMINI SIDEBAR ASSISTANT ================= */
 const STORAGE_KEY_GEMINI = 'study_notes_gemini_cfg_v1';
-let geminiCfg = { apiKey: '', model: 'gemini-2.5-flash', customModel: '', openDesktop: true, wide: false };
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const DEPRECATED_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro'];
+const DEFAULT_PRESET_MODELS = [
+  { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Khuyên dùng - Nhanh & Miễn phí)' },
+  { id: 'gemini-3.5-flash', label: 'gemini-3.5-flash (Cân bằng - Giải thích kỹ)' },
+  { id: 'gemini-3.5-pro', label: 'gemini-3.5-pro (Chuyên sâu - Bài khó)' },
+  { id: 'gemini-2.5-flash-lite', label: 'gemini-2.5-flash-lite (Dự phòng nhẹ)' }
+];
+
+let geminiCfg = { apiKey: '', model: DEFAULT_GEMINI_MODEL, customModel: '', openDesktop: true, wide: false };
 let geminiHistory = [];
 let geminiBusy = false;
 
@@ -1699,24 +1709,42 @@ function syncTopbarHeight() {
   }
 }
 
+function normalizeModelId(raw) {
+  return String(raw || '').trim().replace(/^models\//i, '');
+}
+
+function setModelSelectValue(modelId) {
+  const clean = normalizeModelId(modelId) || DEFAULT_GEMINI_MODEL;
+  const sel = document.getElementById('geminiModelSelect');
+  const customInp = document.getElementById('geminiCustomModel');
+  const hasOpt = Array.from(sel.options).some(o => o.value === clean);
+  if (hasOpt) {
+    sel.value = clean;
+    customInp.classList.add('hidden');
+  } else {
+    sel.value = 'custom';
+    customInp.value = clean;
+    customInp.classList.remove('hidden');
+  }
+}
+
 function loadGeminiConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GEMINI) || 'null');
     if (saved) geminiCfg = { ...geminiCfg, ...saved };
   } catch (e) {}
 
-  document.getElementById('geminiApiKeyInput').value = geminiCfg.apiKey || '';
-  const presetModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-2.0-flash'];
-  const sel = document.getElementById('geminiModelSelect');
-  const customInp = document.getElementById('geminiCustomModel');
-  if (presetModels.includes(geminiCfg.model)) {
-    sel.value = geminiCfg.model;
-    customInp.classList.add('hidden');
+  // Auto-migrate deprecated models saved from older versions
+  const savedModel = normalizeModelId(geminiCfg.model);
+  if (!savedModel || DEPRECATED_GEMINI_MODELS.includes(savedModel)) {
+    geminiCfg.model = DEFAULT_GEMINI_MODEL;
+    try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
   } else {
-    sel.value = 'custom';
-    customInp.value = geminiCfg.model || '';
-    customInp.classList.remove('hidden');
+    geminiCfg.model = savedModel;
   }
+
+  document.getElementById('geminiApiKeyInput').value = geminiCfg.apiKey || '';
+  setModelSelectValue(geminiCfg.model);
 
   const isDesktop = window.innerWidth >= 1024;
   const shouldOpen = isDesktop ? (geminiCfg.openDesktop !== false) : false;
@@ -1732,9 +1760,9 @@ function loadGeminiConfig() {
 function getActiveGeminiModel() {
   const sel = document.getElementById('geminiModelSelect').value;
   if (sel === 'custom') {
-    return (document.getElementById('geminiCustomModel').value || '').trim() || 'gemini-2.5-flash';
+    return normalizeModelId(document.getElementById('geminiCustomModel').value) || DEFAULT_GEMINI_MODEL;
   }
-  return sel || 'gemini-2.5-flash';
+  return normalizeModelId(sel) || DEFAULT_GEMINI_MODEL;
 }
 
 function onGeminiModelChange() {
@@ -1789,10 +1817,100 @@ function updateGeminiStatusUI() {
   const txt = document.getElementById('gStatusText');
   if (geminiCfg.apiKey) {
     dot.classList.add('ready');
-    txt.textContent = 'Sẵn sàng • ' + (geminiCfg.model || 'gemini-2.5-flash');
+    txt.textContent = 'Sẵn sàng • ' + (geminiCfg.model || DEFAULT_GEMINI_MODEL);
   } else {
     dot.classList.remove('ready');
     txt.textContent = 'Chưa có API Key (bấm 🔑 Key)';
+  }
+}
+
+async function fetchSupportedGeminiModels(apiKey) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey);
+  const resp = await fetch(url);
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+    throw new Error(errMsg);
+  }
+  const rawModels = Array.isArray(data.models) ? data.models : [];
+  return rawModels
+    .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+    .map(m => ({
+      id: normalizeModelId(m.name),
+      displayName: m.displayName || normalizeModelId(m.name)
+    }))
+    .filter(m => m.id.startsWith('gemini-') && !m.id.includes('embedding') && !m.id.includes('tts') && !m.id.includes('image') && !m.id.includes('audio'));
+}
+
+function pickBestGeminiModel(models, excludeModel) {
+  const ex = normalizeModelId(excludeModel);
+  const pool = models.filter(m => m.id !== ex && !DEPRECATED_GEMINI_MODELS.includes(m.id));
+  const list = pool.length ? pool : models.filter(m => m.id !== ex);
+  if (!list.length) return '';
+
+  const preferredOrder = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3-flash-lite',
+    'gemini-3-flash',
+    'gemini-3.0-flash-lite',
+    'gemini-3.0-flash',
+    'gemini-2.5-flash-lite'
+  ];
+  for (let i = 0; i < preferredOrder.length; i++) {
+    const hit = list.find(m => m.id === preferredOrder[i]);
+    if (hit) return hit.id;
+  }
+  const flashLite = list.filter(m => m.id.includes('flash-lite')).sort((a, b) => b.id.localeCompare(a.id));
+  if (flashLite.length) return flashLite[0].id;
+  const flash = list.filter(m => m.id.includes('flash')).sort((a, b) => b.id.localeCompare(a.id));
+  if (flash.length) return flash[0].id;
+  return list[0].id;
+}
+
+function populateGeminiModelSelect(models, activeId) {
+  const sel = document.getElementById('geminiModelSelect');
+  const seen = new Set();
+  let optsHtml = '';
+  models.forEach(m => {
+    if (!m.id || seen.has(m.id)) return;
+    seen.add(m.id);
+    optsHtml += '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(m.id) + '</option>';
+  });
+  DEFAULT_PRESET_MODELS.forEach(m => {
+    if (seen.has(m.id)) return;
+    seen.add(m.id);
+    optsHtml += '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(m.label) + '</option>';
+  });
+  optsHtml += '<option value="custom">Tự nhập tên model...</option>';
+  sel.innerHTML = optsHtml;
+  setModelSelectValue(activeId || geminiCfg.model);
+}
+
+async function refreshAvailableGeminiModels() {
+  const key = (document.getElementById('geminiApiKeyInput').value || geminiCfg.apiKey || '').trim();
+  const msg = document.getElementById('geminiCfgMsg');
+  if (!key) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = 'Hãy dán API Key vào ô trên trước khi quét model.';
+    return;
+  }
+  msg.style.color = '#1d4ed8';
+  msg.textContent = 'Đang kiểm tra danh sách model khả dụng cho API Key của bạn...';
+  try {
+    const models = await fetchSupportedGeminiModels(key);
+    if (!models.length) throw new Error('Không tìm thấy model Gemini phù hợp.');
+    const best = pickBestGeminiModel(models, '');
+    geminiCfg.apiKey = key;
+    if (best) geminiCfg.model = best;
+    try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+    populateGeminiModelSelect(models, geminiCfg.model);
+    updateGeminiStatusUI();
+    msg.style.color = '#065f46';
+    msg.textContent = 'Tìm thấy ' + models.length + ' model khả dụng. Đã chọn tự động: ' + geminiCfg.model;
+  } catch (err) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = 'Không quét được model: ' + (err && err.message ? err.message : err);
   }
 }
 
@@ -1911,16 +2029,13 @@ function clearGeminiChat() {
 
 function renderSimpleMarkdown(md) {
   let text = escapeHtml(md || '');
-  // Fenced code blocks
   const codeBlocks = [];
   text = text.replace(/```([\s\S]*?)```/g, (_, code) => {
     const idx = codeBlocks.length;
     codeBlocks.push('<pre><code>' + code.replace(/^\w*\n/, '') + '</code></pre>');
     return '@@CODEBLOCK_' + idx + '@@';
   });
-  // Inline code
   text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  // Bold & Italic
   text = text.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
   text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
 
@@ -1970,11 +2085,11 @@ function renderSimpleMarkdown(md) {
   }
   closeLists();
 
-  let html = out.join('');
+  let htmlOut = out.join('');
   codeBlocks.forEach((blk, idx) => {
-    html = html.replace('@@CODEBLOCK_' + idx + '@@', blk);
+    htmlOut = htmlOut.replace('@@CODEBLOCK_' + idx + '@@', blk);
   });
-  return html;
+  return htmlOut;
 }
 
 function appendGeminiMsg(role, content, rawCopyText) {
@@ -2058,6 +2173,47 @@ function askGeminiQuick(promptText) {
   sendGeminiMessage(promptText);
 }
 
+async function callGeminiGenerateContent(modelId, apiKey, payload) {
+  const cleanModel = normalizeModelId(modelId) || DEFAULT_GEMINI_MODEL;
+  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+    encodeURIComponent(cleanModel) + ':generateContent?key=' + encodeURIComponent(apiKey);
+  const resp = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
+    const e = new Error(errMsg);
+    e.status = resp.status;
+    throw e;
+  }
+  const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+  const reply = parts
+    .filter(p => p && typeof p.text === 'string' && !p.thought)
+    .map(p => p.text)
+    .join('')
+    .trim();
+  if (!reply) throw new Error('Gemini không trả về nội dung (có thể bị giới hạn an toàn hoặc hết hạn mức).');
+  return reply;
+}
+
+function isModelUnavailableError(err) {
+  const msg = String(err && err.message ? err.message : err).toLowerCase();
+  return msg.includes('no longer available') ||
+    msg.includes('not found') ||
+    msg.includes('deprecated') ||
+    msg.includes('not supported for generatecontent') ||
+    (err && err.status === 404);
+}
+
+function extractSuggestedModelFromError(err) {
+  const msg = String(err && err.message ? err.message : '');
+  const m = msg.match(/use\s+(?:models\/)?(gemini-[a-z0-9.\-]+)/i);
+  return m ? normalizeModelId(m[1]) : '';
+}
+
 async function sendGeminiMessage(overridePrompt) {
   if (geminiBusy) return;
   const inp = document.getElementById('geminiInput');
@@ -2090,11 +2246,7 @@ async function sendGeminiMessage(overridePrompt) {
   geminiBusy = true;
   document.getElementById('gSendBtn').disabled = true;
 
-  const model = geminiCfg.model || 'gemini-2.5-flash';
-  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-    encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(geminiCfg.apiKey);
-
-  // Keep last 8 turns to control token size
+  let activeModel = normalizeModelId(geminiCfg.model) || DEFAULT_GEMINI_MODEL;
   const recentHistory = geminiHistory.slice(-8);
   const contents = recentHistory.concat([{ role: 'user', parts: [{ text: apiPrompt }] }]);
 
@@ -2109,43 +2261,62 @@ async function sendGeminiMessage(overridePrompt) {
     contents: contents,
     generationConfig: {
       temperature: 0.4,
-      maxOutputTokens: 2048
+      maxOutputTokens: 4096
     }
   };
 
   try {
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    let reply = '';
+    let autoSwitchedTo = '';
+    try {
+      reply = await callGeminiGenerateContent(activeModel, geminiCfg.apiKey, payload);
+    } catch (firstErr) {
+      if (!isModelUnavailableError(firstErr)) throw firstErr;
 
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) {
-      const errMsg = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + resp.status);
-      throw new Error(errMsg);
+      typingEl.innerHTML = '<div class="g-typing">Model cũ đã ngừng hỗ trợ — đang tự chuyển sang model mới... <span></span><span></span><span></span></div>';
+      let nextModel = extractSuggestedModelFromError(firstErr);
+      let liveModels = [];
+      try {
+        liveModels = await fetchSupportedGeminiModels(geminiCfg.apiKey);
+        if (!nextModel || nextModel === activeModel) {
+          nextModel = pickBestGeminiModel(liveModels, activeModel);
+        }
+      } catch (listErr) {}
+
+      if (!nextModel || nextModel === activeModel) {
+        nextModel = (activeModel === DEFAULT_GEMINI_MODEL) ? 'gemini-3.5-flash' : DEFAULT_GEMINI_MODEL;
+      }
+
+      reply = await callGeminiGenerateContent(nextModel, geminiCfg.apiKey, payload);
+      autoSwitchedTo = nextModel;
+      geminiCfg.model = nextModel;
+      try { localStorage.setItem(STORAGE_KEY_GEMINI, JSON.stringify(geminiCfg)); } catch (e) {}
+      if (liveModels.length) {
+        populateGeminiModelSelect(liveModels, nextModel);
+      } else {
+        setModelSelectValue(nextModel);
+      }
+      updateGeminiStatusUI();
     }
 
-    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-    const reply = parts.map(p => p.text || '').join('').trim();
-    if (!reply) throw new Error('Gemini không trả về nội dung (có thể bị giới hạn an toàn hoặc hết hạn mức).');
-
     typingEl.remove();
+    if (autoSwitchedTo) {
+      appendGeminiMsg('system', '🔄 Đã tự động cập nhật sang model mới <b>' + escapeHtml(autoSwitchedTo) + '</b> (và lưu lại cho các lần sau).');
+    }
     appendGeminiMsg('model', reply, reply);
 
-    // Save compact history (keep userText short in history to avoid repeating huge context every turn)
     geminiHistory.push({ role: 'user', parts: [{ text: q ? ('[Câu ' + q.id + '] ' + userText) : userText }] });
     geminiHistory.push({ role: 'model', parts: [{ text: reply }] });
   } catch (err) {
     typingEl.remove();
     let hint = '';
     const msg = String(err && err.message ? err.message : err);
-    if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid') || msg.includes('400') || msg.includes('403')) {
+    if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid') || msg.includes('403')) {
       hint = '<br>👉 Kiểm tra lại <b>API Key</b> trong nút <b>🔑 Key</b>.';
     } else if (msg.includes('429') || msg.toLowerCase().includes('quota') || msg.toLowerCase().includes('rate')) {
-      hint = '<br>👉 Bạn vừa chạm giới hạn lượt/phút miễn phí — chờ 30 giây hoặc đổi sang model <b>gemini-2.5-flash-lite</b> trong mục <b>🔑 Key</b>.';
-    } else if (msg.includes('404') || msg.toLowerCase().includes('not found')) {
-      hint = '<br>👉 Model đang chọn không khả dụng — đổi sang <b>gemini-2.5-flash</b> trong mục <b>🔑 Key</b>.';
+      hint = '<br>👉 Bạn vừa chạm giới hạn lượt/phút miễn phí — chờ 30 giây rồi gửi lại hoặc bấm <b>🔑 Key → 🔄 Quét model</b> để đổi model khác.';
+    } else if (isModelUnavailableError(err)) {
+      hint = '<br>👉 Bấm nút <b>🔑 Key → 🔄 Quét model</b> để web tự lấy đúng tên model mới nhất cho tài khoản của bạn.';
     } else if (msg.toLowerCase().includes('failed to fetch')) {
       hint = '<br>👉 Không kết nối được máy chủ Google API (có thể mất mạng hoặc mạng công ty chặn).';
     }
