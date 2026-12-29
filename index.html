@@ -825,6 +825,304 @@
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
   }
 
+
+  /* ================= PER-EXAM COUNTDOWN & MEMO SYSTEM ================= */
+  .nav-badge-count.memo-count {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warn-text);
+  }
+  .nav-pill-btn.active .nav-badge-count.memo-count {
+    background: rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+
+  .course-cd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 7px 11px;
+    border-radius: 11px;
+    background: var(--orange-soft);
+    border: 1px solid var(--orange-border);
+    font-size: 12.5px;
+  }
+  .course-cd-text {
+    font-weight: 800;
+    color: var(--orange-dark);
+  }
+  .course-cd-date {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 11.8px;
+    margin-left: 5px;
+  }
+  .course-cd-edit {
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--orange-border);
+    color: var(--orange-dark);
+    font-weight: 700;
+  }
+  .course-cd-edit:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+
+  .home-cd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .home-cd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .home-cd-chip:hover {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+  }
+  .home-cd-chip .cd-tag {
+    color: var(--orange-dark);
+    font-weight: 800;
+  }
+
+  .study-cd-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: var(--orange-soft);
+    border: 1.5px solid var(--orange-border);
+    font-size: 13px;
+  }
+  .study-cd-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: var(--navy);
+  }
+  .study-cd-days {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .memo-mode-banner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn-text);
+    border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; font-weight: 700; font-size: 14px;
+  }
+
+  /* Question dot memo indicator */
+  .q-dot { position: relative; }
+  .q-dot.has-memo::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f59e0b;
+    border: 1.5px solid var(--card-bg);
+  }
+
+  .mini-btn.memo-chip {
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+    background: var(--warn-bg);
+  }
+  .mini-btn.memo-chip.saved {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  /* Inline Question Memo Box */
+  .q-memo-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+  }
+  .q-memo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--warn-text);
+  }
+  .q-memo-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+  .q-memo-box textarea {
+    width: 100%;
+    min-height: 74px;
+    resize: vertical;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--card-bg);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.55;
+    outline: none;
+  }
+  .q-memo-box textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2.5px rgba(249, 115, 22, 0.16);
+  }
+  .q-memo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  /* Dedicated Memo View */
+  .memo-hero {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--warn-bg) 100%);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .memo-search-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .memo-search-row input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+  .memo-item-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid #f59e0b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .memo-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .memo-item-qpreview {
+    font-size: 13.5px;
+    color: var(--navy-soft);
+    margin: 6px 0 10px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .memo-note-display {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    border: 1px dashed var(--warn-border);
+    color: var(--navy);
+    font-size: 13.8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  .memo-note-empty {
+    font-size: 13px;
+    color: var(--warn-text);
+    font-style: italic;
+  }
+
+  /* Per-exam countdown list inside Profile & Exam Date Modal */
+  .exam-sched-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    margin-bottom: 9px;
+  }
+  .exam-sched-row.active-exam {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+  }
+  .exam-sched-inputs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .exam-sched-inputs input[type="date"] {
+    padding: 5px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--card-bg);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13px;
+  }
+
   /* ================= MODALS ================= */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
@@ -1152,8 +1450,9 @@
   <nav class="nav-pill-bar" aria-label="Điều hướng chính">
     <button id="navHome" class="nav-pill-btn active" onclick="goHome()" title="Trang chủ / Khóa học">🏠 Khóa học</button>
     <button id="navProfile" class="nav-pill-btn" onclick="openProfileView('overview')" title="Trang cá nhân & Thành tích">📊 Cá nhân</button>
+    <button id="navMemo" class="nav-pill-btn" onclick="openMemoView()" title="Sổ Memo câu cần ôn tiếp & ghi chép riêng">📝 Memo <span id="memoBadgeCount" class="nav-badge-count memo-count">0</span></button>
     <button id="navWrong" class="nav-pill-btn" onclick="startWrongReviewMode()" title="Ôn lại các câu đã làm sai">🎯 Câu sai <span id="wrongBadgeCount" class="nav-badge-count">0</span></button>
-    <button id="navCountdown" class="nav-pill-btn countdown-pill" onclick="openProfileView('exam')" title="Bấm để chỉnh ngày thi mục tiêu">⏳ Còn -- ngày</button>
+    <button id="navCountdown" class="nav-pill-btn countdown-pill" onclick="openExamDateModal()" title="Bấm để chỉnh ngày thi cho từng kỳ thi">⏳ Còn -- ngày</button>
   </nav>
 
   <!-- RIGHT CONTROLS: Day/Night, A|a Font Size, Gemini, Avatar, Admin -->
@@ -1194,9 +1493,19 @@
       </div>
     </div>
 
+    <div id="studyCountdownBanner" class="study-cd-banner hidden"></div>
+
     <div id="wrongModeBanner" class="wrong-mode-banner hidden">
       <span id="wrongModeText">🎯 Đang ở chế độ ôn câu sai</span>
-      <button onclick="exitWrongReviewMode()" style="font-size:12px;padding:4px 12px;">Thoát ôn câu sai</button>
+      <button onclick="exitReviewMode()" style="font-size:12px;padding:4px 12px;">Thoát ôn câu sai</button>
+    </div>
+
+    <div id="memoModeBanner" class="memo-mode-banner hidden">
+      <span id="memoModeText">📝 Đang ở chế độ ôn câu đã lưu Memo</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button onclick="openMemoView()" style="font-size:12px;padding:4px 12px;">📖 Về danh sách Memo</button>
+        <button onclick="exitReviewMode()" style="font-size:12px;padding:4px 12px;">Thoát ôn Memo</button>
+      </div>
     </div>
 
     <!-- Mode Banner Card -->
@@ -1260,6 +1569,18 @@
       </div>
     </div>
     <div id="profileContent"></div>
+  </div>
+
+  <!-- VIEW 4: PERSONAL MEMO & BOOKMARKED QUESTIONS -->
+  <div id="memoView" class="hidden">
+    <div class="breadcrumb-bar">
+      <button class="back-btn" onclick="goHome()">← Về trang khóa học</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span id="memoOwnerBadge" class="status-pill" style="font-size:12.5px;padding:4px 11px;"></span>
+        <button onclick="openAuthModal()" style="font-size:12px;">🔄 Đổi tài khoản</button>
+      </div>
+    </div>
+    <div id="memoContent"></div>
   </div>
 </div>
 
@@ -1334,6 +1655,22 @@
 
 <div id="geminiBackdrop" class="gemini-backdrop" onclick="toggleGeminiPanel(false)"></div>
 <button id="geminiFab" class="gemini-fab" onclick="toggleGeminiPanel(true)">✨ Hỏi Gemini</button>
+
+<!-- Per-Exam Countdown Settings Modal -->
+<div id="examDateModal" class="modal-backdrop hidden">
+  <div class="modal" style="max-width:580px;">
+    <h3><span>📅 Lịch thi &amp; Đếm ngược từng kỳ thi</span><button onclick="closeModal('examDateModal')">✕</button></h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      Mỗi kỳ thi có ngày thi riêng và được lưu riêng theo tài khoản đang đăng nhập. Khi bạn bấm vào kỳ thi nào, thanh trên cùng sẽ tự hiển thị số ngày còn lại của kỳ thi đó.
+    </p>
+    <div id="examDateModalList"></div>
+    <div id="examModalMsg" style="font-size:13px;color:var(--ok-text);margin-top:8px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button onclick="closeModal('examDateModal')">Đóng</button>
+      <button class="btn-orange" onclick="saveAllExamDatesFromModal()">💾 Lưu tất cả ngày thi</button>
+    </div>
+  </div>
+</div>
 
 <!-- Flash / Quick Swipe Modal -->
 <div id="flashModal" class="modal-backdrop hidden">
@@ -1446,6 +1783,13 @@ const COURSE_SUBTITLES = {
   '1級建築施工管理技士': 'Quản lý thi công xây dựng cấp 1'
 };
 
+const DEFAULT_EXAM_DATES = {
+  '1級管工事施工管理技士': { name: '1級管工事施工管理技士 一次検定', date: '2027-09-05' },
+  '2級建築士': { name: '2級建築士 学科試験', date: '2027-07-04' },
+  '1級建築施工管理技士': { name: '1級建築施工管理技士 一次検定', date: '2027-07-18' },
+  '2級建築施工管理技士': { name: '2級建築施工管理技士 一次検定', date: '2027-11-14' }
+};
+
 let allQuestions = [];
 let enrichedQuestions = [];
 let filteredQuestions = [];
@@ -1453,7 +1797,7 @@ let currentIndex = 0;
 
 // UI preferences (persisted)
 let uiPrefs = { theme: 'light', fontSize: 16 };
-// Per-item VI and Furigana toggles (independent per question stem, each option, each explanation)
+// Per-item VI and Furigana toggles
 let itemFuriMap = {};
 let itemViMap = {};
 
@@ -1465,21 +1809,26 @@ let isAdmin = false;
 let userData = {
   answers: {},
   strikes: {},
+  memos: {},
   logs: [],
+  examDates: {},
   examName: '1級管工事施工管理技士 一次検定',
   examDate: '2027-09-05',
   dailyGoal: 20
 };
 
 // Navigation & Study state
-let activeView = 'home'; // 'home' | 'study' | 'profile'
+let activeView = 'home'; // 'home' | 'study' | 'profile' | 'memo'
 let selectedCourse = null;
 let selectedCategory = 'ALL';
 let selectedDeck = 'ALL';
 let selectedYear = 'ALL';
-let onlyWrongMode = false;
+let reviewMode = 'normal'; // 'normal' | 'wrong' | 'memo'
 let profileHistFilter = 'ALL'; // 'ALL' | 'BAD' | 'OK'
-let showExamEditor = false;
+let memoCourseFilter = 'ALL';
+let memoSearchQuery = '';
+let memoEditingQId = null;
+let memoPanelOpenQId = null;
 
 let flashIdx = 0;
 let flashRevealed = false;
@@ -1494,7 +1843,7 @@ function getLocalDateKey(dateObj) {
 }
 
 function formatDateVN(dateKey) {
-  if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || '--';
+  if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return 'Chưa đặt ngày';
   const p = dateKey.split('-');
   return p[2] + '/' + p[1] + '/' + p[0];
 }
@@ -1521,12 +1870,11 @@ function getDaysUntilExam(examDateStr) {
   return Math.round((target.getTime() - today.getTime()) / 86400000);
 }
 
-function getCountdownShortLabel() {
-  const days = getDaysUntilExam(userData.examDate);
-  if (days === null) return '⏳ Đặt ngày thi';
-  if (days > 0) return '⏳ Còn ' + days + ' ngày';
-  if (days === 0) return '🔥 Hôm nay thi!';
-  return '📅 Qua ' + Math.abs(days) + ' ngày';
+function formatCountdownBadge(days) {
+  if (days === null) return 'Chưa đặt ngày thi';
+  if (days > 0) return 'Còn ' + days + ' ngày';
+  if (days === 0) return 'Hôm nay thi!';
+  return 'Đã qua ' + Math.abs(days) + ' ngày';
 }
 
 function escapeHtml(str) {
@@ -1538,7 +1886,157 @@ function renderRuby(text) {
   return safe.replace(/([一-龯々ヶ]+)\(([ぁ-んァ-ヶー]+)\)/g, '<ruby>$1<rt>$2</rt></ruby>');
 }
 
-/* ================= THEME & FONT SIZE (REQ 1 & 2) ================= */
+/* ================= PER-EXAM COUNTDOWN HELPERS ================= */
+function getAllCourseNames() {
+  const fromQ = Array.from(new Set(enrichedQuestions.map(q => q._course).filter(Boolean)));
+  if (fromQ.length) return fromQ;
+  return Object.keys(DEFAULT_EXAM_DATES);
+}
+
+function getCourseExamInfo(courseName) {
+  const c = String(courseName || '').trim();
+  if (!c) return { course: '', name: 'Kỳ thi mục tiêu', date: '' };
+  const custom = (userData.examDates && userData.examDates[c]) ? userData.examDates[c] : null;
+  if (custom) {
+    return {
+      course: c,
+      name: custom.name || (DEFAULT_EXAM_DATES[c] ? DEFAULT_EXAM_DATES[c].name : c),
+      date: custom.date || ''
+    };
+  }
+  // Legacy migration for 1級管工事 if user previously edited single examDate
+  if (c === '1級管工事施工管理技士' && userData.examDate) {
+    return {
+      course: c,
+      name: userData.examName || DEFAULT_EXAM_DATES[c].name,
+      date: userData.examDate
+    };
+  }
+  if (DEFAULT_EXAM_DATES[c]) {
+    return { course: c, name: DEFAULT_EXAM_DATES[c].name, date: DEFAULT_EXAM_DATES[c].date };
+  }
+  return { course: c, name: c, date: '' };
+}
+
+function getNearestExamCourse() {
+  const courses = getAllCourseNames();
+  if (!courses.length) return null;
+  let bestUpcoming = null;
+  let bestUpcomingDays = Infinity;
+  let fallbackCourse = courses[0];
+
+  courses.forEach(c => {
+    const info = getCourseExamInfo(c);
+    const d = getDaysUntilExam(info.date);
+    if (d !== null && d >= 0 && d < bestUpcomingDays) {
+      bestUpcomingDays = d;
+      bestUpcoming = c;
+    }
+  });
+  return bestUpcoming || fallbackCourse;
+}
+
+function getActiveCountdownCourse() {
+  if (activeView === 'study') {
+    if (reviewMode !== 'normal' && filteredQuestions.length && filteredQuestions[currentIndex]) {
+      return filteredQuestions[currentIndex]._course;
+    }
+    if (selectedCourse) return selectedCourse;
+  }
+  if (activeView === 'memo' && memoCourseFilter !== 'ALL') {
+    return memoCourseFilter;
+  }
+  return getNearestExamCourse();
+}
+
+function updateCountdownUI() {
+  const cdBtn = document.getElementById('navCountdown');
+  const studyBanner = document.getElementById('studyCountdownBanner');
+  const activeCourse = getActiveCountdownCourse();
+  const info = getCourseExamInfo(activeCourse);
+  const days = getDaysUntilExam(info.date);
+
+  if (cdBtn) {
+    if (activeView === 'study' && activeCourse) {
+      const shortC = activeCourse.length > 10 ? (activeCourse.slice(0, 9) + '…') : activeCourse;
+      cdBtn.textContent = '⏳ ' + shortC + ': ' + (days === null ? 'Đặt ngày' : (days > 0 ? ('Còn ' + days + ' ngày') : (days === 0 ? 'Hôm nay!' : 'Qua ' + Math.abs(days) + 'n')));
+      cdBtn.title = info.name + ' (' + formatDateVN(info.date) + ') — Bấm để chỉnh ngày thi';
+    } else {
+      cdBtn.textContent = '⏳ ' + (days === null ? 'Đặt ngày thi' : formatCountdownBadge(days));
+      cdBtn.title = (activeCourse ? ('Kỳ thi gần nhất: ' + info.name + ' (' + formatDateVN(info.date) + ') — ') : '') + 'Bấm để chỉnh ngày thi các kỳ thi';
+    }
+  }
+
+  if (studyBanner) {
+    if (activeView === 'study' && activeCourse) {
+      studyBanner.classList.remove('hidden');
+      studyBanner.innerHTML =
+        '<div class="study-cd-left">' +
+          '<span class="study-cd-days">⏳ ' + escapeHtml(formatCountdownBadge(days)) + '</span>' +
+          '<b>' + escapeHtml(info.name) + '</b>' +
+          '<span style="color:var(--muted);font-size:12.5px;">(' + formatDateVN(info.date) + ')</span>' +
+        '</div>' +
+        '<button type="button" class="course-cd-edit" data-course="' + escapeHtml(activeCourse) + '" onclick="openExamDateModal(this.dataset.course)">✏️ Sửa ngày thi</button>';
+    } else {
+      studyBanner.classList.add('hidden');
+    }
+  }
+}
+
+function openExamDateModal(focusCourse) {
+  const listEl = document.getElementById('examDateModalList');
+  const msgEl = document.getElementById('examModalMsg');
+  if (msgEl) msgEl.textContent = '';
+
+  const targetCourse = focusCourse || getActiveCountdownCourse();
+  const courses = getAllCourseNames();
+
+  listEl.innerHTML = courses.map((c, idx) => {
+    const info = getCourseExamInfo(c);
+    const days = getDaysUntilExam(info.date);
+    const isAct = (c === targetCourse);
+    return '<div class="exam-sched-row ' + (isAct ? 'active-exam' : '') + '" data-exam-idx="' + idx + '" data-course="' + escapeHtml(c) + '">' +
+      '<div style="flex:1;min-width:210px;">' +
+        '<div style="font-weight:800;font-size:14px;color:var(--navy);">' + escapeHtml(c) + (isAct ? ' <span class="status-pill">Đang chọn</span>' : '') + '</div>' +
+        '<div style="font-size:12px;color:var(--orange-dark);font-weight:700;margin-top:2px;">⏳ ' + escapeHtml(formatCountdownBadge(days)) + ' • ' + formatDateVN(info.date) + '</div>' +
+        '<input class="exam-name-inp" style="margin-top:6px;width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--card-bg);color:var(--navy);font-size:12.5px;" value="' + escapeHtml(info.name) + '" placeholder="Tên kỳ thi hiển thị">' +
+      '</div>' +
+      '<div class="exam-sched-inputs">' +
+        '<input type="date" class="exam-date-inp" value="' + escapeHtml(info.date || '') + '">' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('examDateModal').classList.remove('hidden');
+}
+
+function saveAllExamDatesFromModal() {
+  const rows = document.querySelectorAll('#examDateModalList .exam-sched-row');
+  if (!userData.examDates || typeof userData.examDates !== 'object') userData.examDates = {};
+  rows.forEach(row => {
+    const course = row.dataset.course;
+    const nameInp = row.querySelector('.exam-name-inp');
+    const dateInp = row.querySelector('.exam-date-inp');
+    if (course) {
+      userData.examDates[course] = {
+        name: (nameInp && nameInp.value.trim()) || course,
+        date: (dateInp && dateInp.value) || ''
+      };
+    }
+  });
+  saveUserData();
+  updateCountdownUI();
+  if (activeView === 'home') renderHomeCourses();
+  else if (activeView === 'profile') renderProfileView();
+
+  const msgEl = document.getElementById('examModalMsg');
+  if (msgEl) {
+    msgEl.textContent = '✓ Đã lưu ngày thi cho tất cả các kỳ thi trên tài khoản hiện tại!';
+  }
+  setTimeout(() => closeModal('examDateModal'), 700);
+}
+
+/* ================= THEME & FONT SIZE ================= */
 function loadUiPrefs() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_UI) || 'null');
@@ -1578,7 +2076,7 @@ function changeFont(delta) {
   applyUiPrefs();
 }
 
-/* ================= ACCOUNTS & REMEMBER LOGIN (REQ 5 & 7) ================= */
+/* ================= ACCOUNTS & REMEMBER LOGIN ================= */
 function loadConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || 'null');
@@ -1608,7 +2106,6 @@ function loadAccounts() {
     };
     list.unshift(adminAcc);
   } else if (cfg.adminPass && adminAcc.pass !== cfg.adminPass) {
-    // Keep accounts list as primary source of truth after migration
     cfg.adminPass = adminAcc.pass;
   }
   accounts = list;
@@ -1627,7 +2124,9 @@ function getDefaultUserData() {
   return {
     answers: {},
     strikes: {},
+    memos: {},
     logs: [],
+    examDates: {},
     examName: '1級管工事施工管理技士 一次検定',
     examDate: '2027-09-05',
     dailyGoal: 20
@@ -1643,7 +2142,6 @@ function loadUserDataFor(username) {
 
   if (!loaded) {
     loaded = getDefaultUserData();
-    // One-time gentle migration from legacy study_notes_answers_v1 if this is first load
     if (username === 'guest' || username === 'admin') {
       try {
         const legacyAns = JSON.parse(localStorage.getItem(STORAGE_KEY_ANS_LEGACY) || 'null');
@@ -1660,6 +2158,8 @@ function loadUserDataFor(username) {
     loaded = { ...getDefaultUserData(), ...loaded };
     if (!loaded.answers || typeof loaded.answers !== 'object') loaded.answers = {};
     if (!loaded.strikes || typeof loaded.strikes !== 'object') loaded.strikes = {};
+    if (!loaded.memos || typeof loaded.memos !== 'object') loaded.memos = {};
+    if (!loaded.examDates || typeof loaded.examDates !== 'object') loaded.examDates = {};
     if (!Array.isArray(loaded.logs)) loaded.logs = [];
   }
   userData = loaded;
@@ -1673,13 +2173,9 @@ function saveUserData() {
 
 function restoreSession() {
   let sess = null;
-  try {
-    sess = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
-  } catch (e) {}
+  try { sess = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null'); } catch (e) {}
   if (!sess) {
-    try {
-      sess = JSON.parse(sessionStorage.getItem(STORAGE_KEY_SESSION) || 'null');
-    } catch (e) {}
+    try { sess = JSON.parse(sessionStorage.getItem(STORAGE_KEY_SESSION) || 'null'); } catch (e) {}
   }
 
   if (sess && sess.username) {
@@ -1727,17 +2223,14 @@ function updateAccountUI() {
     if (btnProfileLogout) btnProfileLogout.classList.add('hidden');
   }
 
-  const cdBtn = document.getElementById('navCountdown');
-  if (cdBtn) cdBtn.textContent = getCountdownShortLabel();
+  updateCountdownUI();
   updateWrongBadge();
+  updateMemoBadge();
 }
 
 function onAvatarClick() {
-  if (currentUser) {
-    openProfileView('overview');
-  } else {
-    openAuthModal('login');
-  }
+  if (currentUser) openProfileView('overview');
+  else openAuthModal('login');
 }
 
 function openAuthModal(tabName) {
@@ -1751,7 +2244,7 @@ function openAuthModal(tabName) {
   const guestHasData = (() => {
     try {
       const g = JSON.parse(localStorage.getItem(USER_DATA_PREFIX + 'guest') || 'null');
-      return !!(g && g.answers && Object.keys(g.answers).length > 0);
+      return !!(g && ((g.answers && Object.keys(g.answers).length > 0) || (g.memos && Object.keys(g.memos).length > 0)));
     } catch (e) { return false; }
   })();
   document.getElementById('regMigrateWrap').classList.toggle('hidden', !guestHasData);
@@ -1846,12 +2339,15 @@ function doRegister() {
 
   const initDataObj = getDefaultUserData();
   initDataObj.examDate = examDate;
+  initDataObj.examDates['1級管工事施工管理技士'] = { name: '1級管工事施工管理技士 一次検定', date: examDate };
   if (migrate) {
     try {
       const g = JSON.parse(localStorage.getItem(USER_DATA_PREFIX + 'guest') || 'null');
-      if (g && g.answers) {
-        initDataObj.answers = { ...g.answers };
+      if (g) {
+        initDataObj.answers = { ...(g.answers || {}) };
         initDataObj.strikes = { ...(g.strikes || {}) };
+        initDataObj.memos = { ...(g.memos || {}) };
+        initDataObj.examDates = { ...(g.examDates || {}), ...initDataObj.examDates };
         initDataObj.logs = Array.isArray(g.logs) ? g.logs.slice() : [];
       }
     } catch (e) {}
@@ -1868,7 +2364,7 @@ function doRegister() {
 }
 
 function doLogout() {
-  if (!confirm('Đăng xuất tài khoản hiện tại? (Lịch sử học tập của tài khoản vẫn được lưu an toàn)')) return;
+  if (!confirm('Đăng xuất tài khoản hiện tại? (Lịch sử và sổ Memo của tài khoản vẫn được lưu riêng an toàn)')) return;
   try {
     localStorage.removeItem(STORAGE_KEY_SESSION);
     sessionStorage.removeItem(STORAGE_KEY_SESSION);
@@ -1882,11 +2378,17 @@ function doLogout() {
 }
 
 function refreshCurrentViewAfterAccountChange() {
+  memoPanelOpenQId = null;
+  memoEditingQId = null;
   updateGlobalStats();
+  updateCountdownUI();
   if (activeView === 'profile') {
     renderProfileView();
+  } else if (activeView === 'memo') {
+    renderMemoView();
   } else if (activeView === 'study') {
-    if (onlyWrongMode) startWrongReviewMode();
+    if (reviewMode === 'wrong') startWrongReviewMode();
+    else if (reviewMode === 'memo') startMemoReviewMode();
     else { renderNav(); renderCurrentQuestion(); }
   } else {
     renderHomeCourses();
@@ -1999,9 +2501,30 @@ function getWrongQuestions(courseFilter, categoryFilter) {
   });
 }
 
+function getMemoQuestions(courseFilter) {
+  const memos = userData.memos || {};
+  return enrichedQuestions
+    .filter(q => {
+      if (!Object.prototype.hasOwnProperty.call(memos, q.id)) return false;
+      if (courseFilter && courseFilter !== 'ALL' && q._course !== courseFilter) return false;
+      return true;
+    })
+    .sort((a, b) => ((memos[b.id] && memos[b.id].updatedAt) || 0) - ((memos[a.id] && memos[a.id].updatedAt) || 0));
+}
+
+function hasQuestionMemo(qId) {
+  return !!(userData.memos && Object.prototype.hasOwnProperty.call(userData.memos, qId));
+}
+
 function updateWrongBadge() {
   const cnt = getWrongQuestions().length;
   const el = document.getElementById('wrongBadgeCount');
+  if (el) el.textContent = String(cnt);
+}
+
+function updateMemoBadge() {
+  const cnt = getMemoQuestions('ALL').length;
+  const el = document.getElementById('memoBadgeCount');
   if (el) el.textContent = String(cnt);
 }
 
@@ -2020,6 +2543,7 @@ function updateGlobalStats() {
   const accTag = currentUser ? (currentUser.displayName || currentUser.username) : 'Khách';
   document.getElementById('statsLine').textContent = accTag + ' • Đã làm: ' + done + '/' + total + ' • Đúng: ' + ok + ' (' + pct + '%)';
   updateWrongBadge();
+  updateMemoBadge();
 }
 
 function setActiveNavTab(viewName) {
@@ -2027,10 +2551,14 @@ function setActiveNavTab(viewName) {
   document.getElementById('homeView').classList.toggle('hidden', viewName !== 'home');
   document.getElementById('studyView').classList.toggle('hidden', viewName !== 'study');
   document.getElementById('profileView').classList.toggle('hidden', viewName !== 'profile');
+  document.getElementById('memoView').classList.toggle('hidden', viewName !== 'memo');
 
-  document.getElementById('navHome').classList.toggle('active', viewName === 'home' || (viewName === 'study' && !onlyWrongMode));
+  document.getElementById('navHome').classList.toggle('active', viewName === 'home' || (viewName === 'study' && reviewMode === 'normal'));
   document.getElementById('navProfile').classList.toggle('active', viewName === 'profile');
-  document.getElementById('navWrong').classList.toggle('active', viewName === 'study' && onlyWrongMode);
+  document.getElementById('navMemo').classList.toggle('active', viewName === 'memo' || (viewName === 'study' && reviewMode === 'memo'));
+  document.getElementById('navWrong').classList.toggle('active', viewName === 'study' && reviewMode === 'wrong');
+
+  updateCountdownUI();
   updateGeminiContextChip();
 }
 
@@ -2038,25 +2566,43 @@ function setActiveNavTab(viewName) {
 function renderHomeCountdownStrip() {
   const strip = document.getElementById('homeCountdownStrip');
   if (!strip) return;
-  const days = getDaysUntilExam(userData.examDate);
+  const nearestCourse = getNearestExamCourse();
+  const info = getCourseExamInfo(nearestCourse);
+  const days = getDaysUntilExam(info.date);
   const todayKey = getLocalDateKey();
   const todayLogs = userData.logs.filter(l => l.date === todayKey);
   const goal = Math.max(1, Number(userData.dailyGoal) || 20);
-  const dayText = (days === null) ? 'Chưa đặt ngày thi' : (days > 0 ? ('Còn ' + days + ' ngày') : (days === 0 ? 'Hôm nay thi!' : ('Đã qua ' + Math.abs(days) + ' ngày')));
-  const accLabel = currentUser ? ('Tài khoản: <b>' + escapeHtml(currentUser.displayName || currentUser.username) + '</b>') : 'Đang học chế độ <b>Khách</b> (đăng nhập để lưu lịch sử riêng)';
+  const accLabel = currentUser ? ('Tài khoản: <b>' + escapeHtml(currentUser.displayName || currentUser.username) + '</b>') : 'Đang học chế độ <b>Khách</b> (đăng nhập để lưu lịch sử &amp; Memo riêng)';
+
+  const courses = getAllCourseNames();
+  const chipsHtml = courses.length > 1
+    ? '<div class="home-cd-chips">' +
+        courses.map(c => {
+          const ci = getCourseExamInfo(c);
+          const cd = getDaysUntilExam(ci.date);
+          return '<button type="button" class="home-cd-chip" data-course="' + escapeHtml(c) + '" onclick="enterCourse(this.dataset.course)" title="Vào ôn ' + escapeHtml(c) + ' (Ngày thi: ' + formatDateVN(ci.date) + ')">' +
+            '<span>' + escapeHtml(c) + ':</span>' +
+            '<span class="cd-tag">' + escapeHtml(formatCountdownBadge(cd)) + '</span>' +
+          '</button>';
+        }).join('') +
+        '<button type="button" class="home-cd-chip" onclick="openExamDateModal()" style="border-style:dashed;">✏️ Sửa ngày thi</button>' +
+      '</div>'
+    : '';
 
   strip.innerHTML =
     '<div class="home-cd-left">' +
-      '<div class="home-cd-badge">' + escapeHtml(dayText) + '</div>' +
+      '<div class="home-cd-badge">' + escapeHtml(formatCountdownBadge(days)) + '</div>' +
       '<div>' +
-        '<div style="font-weight:800;font-size:14.5px;color:var(--navy);">' + escapeHtml(userData.examName || 'Kỳ thi mục tiêu') + ' • ' + formatDateVN(userData.examDate) + '</div>' +
-        '<div style="font-size:12.5px;color:var(--muted);">' + accLabel + ' • Hôm nay: <b>' + todayLogs.length + '/' + goal + ' câu</b></div>' +
+        '<div style="font-weight:800;font-size:14.5px;color:var(--navy);">Kỳ thi gần nhất: ' + escapeHtml(info.name) + ' • ' + formatDateVN(info.date) + '</div>' +
+        '<div style="font-size:12.5px;color:var(--muted);">' + accLabel + ' • Hôm nay: <b>' + todayLogs.length + '/' + goal + ' câu</b> • Memo: <b>' + getMemoQuestions('ALL').length + ' câu</b></div>' +
       '</div>' +
     '</div>' +
     '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
-      '<button onclick="openProfileView(\'overview\')" style="font-size:12.5px;">📊 Trang cá nhân &amp; Điểm yếu</button>' +
+      '<button onclick="openMemoView()" style="font-size:12.5px;">📝 Sổ Memo</button>' +
+      '<button onclick="openProfileView(\'overview\')" style="font-size:12.5px;">📊 Cá nhân</button>' +
       (!currentUser ? '<button class="btn-orange" onclick="openAuthModal(\'login\')" style="font-size:12.5px;">Đăng nhập</button>' : '') +
-    '</div>';
+    '</div>' +
+    chipsHtml;
 }
 
 function renderHomeCourses() {
@@ -2069,10 +2615,21 @@ function renderHomeCourses() {
     const subVi = COURSE_SUBTITLES[cName] || 'Tổng hợp đề thi & giải chi tiết song ngữ';
     const doneCnt = cQuestions.filter(q => isAnsweredComplete(q, userData.answers[q.id])).length;
     const okCnt = cQuestions.filter(q => isAnsweredComplete(q, userData.answers[q.id]) && isQuestionCorrect(q, userData.answers[q.id])).length;
+    const memoCnt = cQuestions.filter(q => hasQuestionMemo(q.id)).length;
     const pct = doneCnt ? Math.round((okCnt / doneCnt) * 100) : 0;
+
+    const exInfo = getCourseExamInfo(cName);
+    const exDays = getDaysUntilExam(exInfo.date);
 
     return '<div class="course-card" data-course="' + escapeHtml(cName) + '" onclick="enterCourse(this.dataset.course)">' +
       '<div>' +
+        '<div class="course-cd-row">' +
+          '<div>' +
+            '<span class="course-cd-text">⏳ ' + escapeHtml(formatCountdownBadge(exDays)) + '</span>' +
+            '<span class="course-cd-date">(' + formatDateVN(exInfo.date) + ')</span>' +
+          '</div>' +
+          '<button type="button" class="course-cd-edit" data-course="' + escapeHtml(cName) + '" onclick="event.stopPropagation(); openExamDateModal(this.dataset.course)">✏️ Ngày thi</button>' +
+        '</div>' +
         '<div class="course-card-top">' +
           '<div class="course-title-group">' +
             '<div class="course-icon">' +
@@ -2086,7 +2643,7 @@ function renderHomeCourses() {
           '</div>' +
           '<button class="swipe-badge" data-course="' + escapeHtml(cName) + '" onclick="event.stopPropagation(); quickFlashCourse(this.dataset.course)">🔥 Luyện nhanh (' + cQuestions.length + ')</button>' +
         '</div>' +
-        '<div class="course-sub-vi">' + escapeHtml(subVi) + ' • Đã làm ' + doneCnt + '/' + cQuestions.length + (doneCnt ? (' • Đúng ' + pct + '%') : '') + '</div>' +
+        '<div class="course-sub-vi">' + escapeHtml(subVi) + ' • Đã làm ' + doneCnt + '/' + cQuestions.length + (doneCnt ? (' • Đúng ' + pct + '%') : '') + (memoCnt ? (' • 📝 ' + memoCnt + ' Memo') : '') + '</div>' +
       '</div>' +
       '<div>' +
         '<div class="course-divider"></div>' +
@@ -2101,7 +2658,8 @@ function renderHomeCourses() {
 
 function goHome() {
   selectedCourse = null;
-  onlyWrongMode = false;
+  reviewMode = 'normal';
+  memoPanelOpenQId = null;
   setActiveNavTab('home');
   renderHomeCourses();
   updateGlobalStats();
@@ -2114,10 +2672,12 @@ function enterCourse(courseName, presetCategory) {
   selectedCategory = presetCategory || 'ALL';
   selectedDeck = 'ALL';
   selectedYear = 'ALL';
-  onlyWrongMode = false;
+  reviewMode = 'normal';
   currentIndex = 0;
+  memoPanelOpenQId = null;
 
   document.getElementById('wrongModeBanner').classList.add('hidden');
+  document.getElementById('memoModeBanner').classList.add('hidden');
   document.getElementById('modeCardWrap').classList.remove('hidden');
   document.getElementById('filterWrap').classList.remove('hidden');
   document.getElementById('activeCourseBadge').textContent = courseName;
@@ -2135,13 +2695,15 @@ function startWrongReviewMode(courseFilter, categoryFilter) {
     alert('Tuyệt vời! Hiện chưa có câu sai nào' + (categoryFilter && categoryFilter !== 'ALL' ? (' ở môn ' + categoryFilter) : '') + ' để ôn lại.');
     return;
   }
-  onlyWrongMode = true;
+  reviewMode = 'wrong';
   selectedCourse = courseFilter || wrongs[0]._course;
   filteredQuestions = wrongs;
   currentIndex = 0;
+  memoPanelOpenQId = null;
 
   document.getElementById('modeCardWrap').classList.add('hidden');
   document.getElementById('filterWrap').classList.add('hidden');
+  document.getElementById('memoModeBanner').classList.add('hidden');
   document.getElementById('wrongModeBanner').classList.remove('hidden');
   document.getElementById('wrongModeText').textContent =
     '🎯 Chế độ ôn câu sai' + (categoryFilter && categoryFilter !== 'ALL' ? (' — ' + categoryFilter) : '') + ' (' + wrongs.length + ' câu)';
@@ -2154,22 +2716,51 @@ function startWrongReviewMode(courseFilter, categoryFilter) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function exitWrongReviewMode() {
-  onlyWrongMode = false;
+function startMemoReviewMode(courseFilter) {
+  const list = getMemoQuestions(courseFilter || 'ALL');
+  if (!list.length) {
+    alert('Hiện chưa có câu nào trong sổ Memo' + (courseFilter && courseFilter !== 'ALL' ? (' của kỳ thi ' + courseFilter) : '') + '. Hãy bấm nút 📝 Memo ở câu muốn ôn tiếp để lưu lại!');
+    return;
+  }
+  reviewMode = 'memo';
+  selectedCourse = (courseFilter && courseFilter !== 'ALL') ? courseFilter : list[0]._course;
+  filteredQuestions = list;
+  currentIndex = 0;
+  memoPanelOpenQId = list[0].id;
+
+  document.getElementById('modeCardWrap').classList.add('hidden');
+  document.getElementById('filterWrap').classList.add('hidden');
+  document.getElementById('wrongModeBanner').classList.add('hidden');
+  document.getElementById('memoModeBanner').classList.remove('hidden');
+  document.getElementById('memoModeText').textContent =
+    '📝 Chế độ ôn các câu đã lưu Memo' + (courseFilter && courseFilter !== 'ALL' ? (' — ' + courseFilter) : '') + ' (' + list.length + ' câu)';
+  document.getElementById('activeCourseBadge').textContent = 'Ôn Memo (' + list.length + ' câu)';
+
+  setActiveNavTab('study');
+  updateGlobalStats();
+  renderNav();
+  renderCurrentQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function exitReviewMode() {
+  reviewMode = 'normal';
   if (selectedCourse) enterCourse(selectedCourse);
   else goHome();
 }
 
-function jumpToQuestionById(qId) {
+function jumpToQuestionById(qId, openMemo) {
   const target = enrichedQuestions.find(q => q.id === qId);
   if (!target) return;
-  onlyWrongMode = false;
+  reviewMode = 'normal';
   selectedCourse = target._course;
   selectedCategory = 'ALL';
   selectedDeck = 'ALL';
   selectedYear = target._year || 'ALL';
+  memoPanelOpenQId = openMemo ? qId : null;
 
   document.getElementById('wrongModeBanner').classList.add('hidden');
+  document.getElementById('memoModeBanner').classList.add('hidden');
   document.getElementById('modeCardWrap').classList.remove('hidden');
   document.getElementById('filterWrap').classList.remove('hidden');
   document.getElementById('activeCourseBadge').textContent = selectedCourse;
@@ -2264,14 +2855,283 @@ function toggleGuideBox() {
   document.getElementById('guideBox').classList.toggle('hidden');
 }
 
-/* ================= PER-ITEM VI & FURIGANA + STRIKETHROUGH (REQ 3 & 4) ================= */
-function isItemFuriOn(key) {
-  return !!itemFuriMap[key];
+/* ================= QUESTION MEMO CONTROLS ================= */
+function toggleQuestionMemoPanel() {
+  const q = filteredQuestions[currentIndex];
+  if (!q) return;
+  if (memoPanelOpenQId === q.id) {
+    memoPanelOpenQId = null;
+  } else {
+    memoPanelOpenQId = q.id;
+  }
+  renderCurrentQuestion();
+  if (memoPanelOpenQId === q.id) {
+    setTimeout(() => {
+      const ta = document.getElementById('qMemoTextarea');
+      if (ta) ta.focus();
+    }, 40);
+  }
 }
 
-function isItemViOn(key) {
-  return !!itemViMap[key];
+function saveCurrentQuestionMemo(silent) {
+  const q = filteredQuestions[currentIndex];
+  if (!q) return;
+  const ta = document.getElementById('qMemoTextarea');
+  const txt = ta ? ta.value.trim() : '';
+  if (!userData.memos || typeof userData.memos !== 'object') userData.memos = {};
+  userData.memos[q.id] = {
+    text: txt,
+    updatedAt: Date.now(),
+    course: q._course,
+    category: q._category,
+    year: q._year,
+    meta: q.meta || q.id
+  };
+  saveUserData();
+  updateMemoBadge();
+  renderNav();
+  if (silent) {
+    const st = document.getElementById('qMemoStatus');
+    if (st) st.textContent = '✓ Đã tự động lưu (' + formatTimeStampVN(Date.now()) + ')';
+  } else {
+    memoPanelOpenQId = q.id;
+    renderCurrentQuestion();
+    const st = document.getElementById('qMemoStatus');
+    if (st) st.textContent = '✓ Đã lưu vào sổ Memo của ' + (currentUser ? (currentUser.displayName || currentUser.username) : 'Khách') + '!';
+  }
 }
+
+function onMemoTextareaBlur() {
+  const q = filteredQuestions[currentIndex];
+  if (!q) return;
+  const ta = document.getElementById('qMemoTextarea');
+  if (!ta) return;
+  const txt = ta.value.trim();
+  const existing = userData.memos && userData.memos[q.id];
+  if (txt && (!existing || existing.text !== txt)) {
+    saveCurrentQuestionMemo(true);
+  }
+}
+
+function removeCurrentQuestionMemo() {
+  const q = filteredQuestions[currentIndex];
+  if (!q) return;
+  if (!confirm('Xóa câu này và ghi chú khỏi sổ Memo của tài khoản hiện tại?')) return;
+  if (userData.memos) delete userData.memos[q.id];
+  memoPanelOpenQId = null;
+  saveUserData();
+  updateMemoBadge();
+  if (reviewMode === 'memo') {
+    const remaining = getMemoQuestions('ALL');
+    if (!remaining.length) {
+      openMemoView();
+      return;
+    }
+    filteredQuestions = remaining;
+    if (currentIndex >= filteredQuestions.length) currentIndex = 0;
+  }
+  renderNav();
+  renderCurrentQuestion();
+}
+
+/* ================= DEDICATED MEMO VIEW ================= */
+function openMemoView(presetCourse) {
+  reviewMode = 'normal';
+  if (typeof presetCourse === 'string') memoCourseFilter = presetCourse;
+  memoEditingQId = null;
+  setActiveNavTab('memo');
+  renderMemoView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMemoCourseFilter(courseVal) {
+  memoCourseFilter = courseVal;
+  updateCountdownUI();
+  renderMemoView();
+}
+
+function onMemoSearchInput(val) {
+  memoSearchQuery = String(val || '');
+  renderMemoListOnly();
+}
+
+function startEditMemoInView(qId) {
+  memoEditingQId = (memoEditingQId === qId) ? null : qId;
+  renderMemoListOnly();
+}
+
+function saveMemoFromView(qId) {
+  const ta = document.getElementById('memoEditTa_' + qId);
+  if (!ta || !userData.memos || !userData.memos[qId]) return;
+  userData.memos[qId].text = ta.value.trim();
+  userData.memos[qId].updatedAt = Date.now();
+  saveUserData();
+  memoEditingQId = null;
+  renderMemoListOnly();
+}
+
+function deleteMemoFromView(qId) {
+  if (!confirm('Bỏ lưu câu này khỏi sổ Memo?')) return;
+  if (userData.memos) delete userData.memos[qId];
+  saveUserData();
+  updateMemoBadge();
+  renderMemoView();
+}
+
+function exportMemosAsText() {
+  const list = getMemoQuestions(memoCourseFilter);
+  if (!list.length) {
+    alert('Chưa có câu nào trong Memo để xuất.');
+    return;
+  }
+  const uname = currentUser ? (currentUser.displayName || currentUser.username) : 'Khach';
+  const lines = [
+    '=== SỔ MEMO ÔN THI (' + uname + ') ===',
+    'Ngày xuất: ' + formatDateVN(getLocalDateKey()),
+    'Tổng số câu: ' + list.length,
+    ''
+  ];
+  list.forEach((q, i) => {
+    const m = userData.memos[q.id] || {};
+    lines.push('--- #' + (i + 1) + ' | ' + (q.meta || q.id) + ' ---');
+    lines.push('Đề (VI): ' + (q.questionVi || ''));
+    lines.push('Ghi chú Memo: ' + (m.text || '(Đánh dấu ôn tiếp)'));
+    lines.push('');
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'memo_' + getActiveUsernameKey() + '.txt';
+  a.click();
+}
+
+function renderMemoView() {
+  const ownerBadge = document.getElementById('memoOwnerBadge');
+  const dispName = currentUser ? (currentUser.displayName || currentUser.username) : 'Khách (chưa đăng nhập)';
+  if (ownerBadge) {
+    ownerBadge.textContent = '🔒 Sổ Memo riêng: ' + dispName;
+  }
+
+  const allMemos = getMemoQuestions('ALL');
+  const courses = getAllCourseNames();
+  if (memoCourseFilter !== 'ALL' && !courses.includes(memoCourseFilter)) {
+    memoCourseFilter = 'ALL';
+  }
+  const courseFiltered = getMemoQuestions(memoCourseFilter);
+
+  const coursePillsHtml = [{ key: 'ALL', label: 'Tất cả kỳ thi (' + allMemos.length + ')' }].concat(
+    courses.map(c => ({ key: c, label: c + ' (' + getMemoQuestions(c).length + ')' }))
+  ).map(item =>
+    '<button class="filter-pill ' + (memoCourseFilter === item.key ? 'selected' : '') + '" ' +
+      'data-val="' + escapeHtml(item.key) + '" onclick="setMemoCourseFilter(this.dataset.val)">' +
+      escapeHtml(item.label) +
+    '</button>'
+  ).join('');
+
+  const contentEl = document.getElementById('memoContent');
+  contentEl.innerHTML =
+    '<div class="memo-hero">' +
+      '<div>' +
+        '<div style="font-size:19px;font-weight:900;color:var(--navy);">📝 Sổ Memo &amp; Câu cần ôn tiếp</div>' +
+        '<div style="font-size:13px;color:var(--navy-soft);margin-top:3px;">Tài khoản: <b>' + escapeHtml(dispName) + '</b> • Đang lưu <b>' + allMemos.length + ' câu</b>' +
+          (!currentUser ? ' — <a href="javascript:void(0)" onclick="openAuthModal(\'login\')" style="color:var(--orange-dark);font-weight:700;">Đăng nhập để giữ sổ Memo riêng theo từng tài khoản</a>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        (courseFiltered.length > 0
+          ? '<button class="btn-orange" data-course="' + escapeHtml(memoCourseFilter) + '" onclick="startMemoReviewMode(this.dataset.course)">🔥 Ôn ngay ' + courseFiltered.length + ' câu Memo</button>'
+          : '') +
+        (courseFiltered.length > 0
+          ? '<button onclick="exportMemosAsText()" style="font-size:12.5px;">📄 Xuất file .txt</button>'
+          : '') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="filter-section-card">' +
+      '<div class="filter-heading">Lọc theo kỳ thi &amp; Tìm ghi chú</div>' +
+      '<div class="pill-row">' + coursePillsHtml + '</div>' +
+      '<div class="memo-search-row">' +
+        '<input id="memoSearchInp" value="' + escapeHtml(memoSearchQuery) + '" placeholder="🔍 Tìm trong ghi chú Memo hoặc nội dung đề..." oninput="onMemoSearchInput(this.value)">' +
+      '</div>' +
+    '</div>' +
+
+    '<div id="memoListContainer"></div>';
+
+  renderMemoListOnly();
+}
+
+function renderMemoListOnly() {
+  const container = document.getElementById('memoListContainer');
+  if (!container) return;
+  const list = getMemoQuestions(memoCourseFilter);
+  const kw = memoSearchQuery.trim().toLowerCase();
+
+  const filtered = kw
+    ? list.filter(q => {
+        const m = userData.memos[q.id] || {};
+        const hay = ((m.text || '') + ' ' + (q.meta || '') + ' ' + (q.questionJa || '') + ' ' + (q.questionVi || '')).toLowerCase();
+        return hay.includes(kw);
+      })
+    : list;
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="card" style="text-align:center;padding:28px 18px;color:var(--muted);">' +
+        '<div style="font-size:28px;margin-bottom:6px;">📝</div>' +
+        '<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">' + (kw ? 'Không tìm thấy ghi chú nào khớp từ khóa.' : 'Sổ Memo của tài khoản này đang trống.') + '</div>' +
+        '<div style="font-size:13.5px;">Khi làm bài, hãy bấm nút <b>📝 Memo</b> ở góc trên mỗi câu hỏi để đánh dấu ôn tiếp và viết ghi chú riêng cho câu đó.</div>' +
+      '</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(q => {
+    const m = userData.memos[q.id] || {};
+    const picked = userData.answers[q.id];
+    const done = isAnsweredComplete(q, picked);
+    const ok = done && isQuestionCorrect(q, picked);
+    const statusBadge = done
+      ? (ok ? '<span class="weak-badge wb-ok">○ Đã đúng</span>' : '<span class="weak-badge wb-bad">× Đang sai</span>')
+      : '<span class="weak-badge wb-none">Chưa làm</span>';
+    const isEditing = (memoEditingQId === q.id);
+    const shortQ = (q.questionVi || q.questionJa || '').slice(0, 180) + (((q.questionVi || q.questionJa || '').length > 180) ? '…' : '');
+
+    return '<div class="memo-item-card">' +
+      '<div class="memo-item-top">' +
+        '<div>' +
+          '<div style="font-weight:800;font-size:14px;color:var(--navy);">' + escapeHtml(q.meta || q.id) + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' +
+            '<span class="status-pill">' + escapeHtml(q._course) + '</span> ' +
+            '<span>' + escapeHtml(q._category) + ' • ' + escapeHtml(q._year) + '</span>' +
+            (m.updatedAt ? (' • Lưu lúc ' + formatTimeStampVN(m.updatedAt)) : '') +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+          statusBadge +
+          '<button style="font-size:12px;padding:4px 10px;" data-qid="' + escapeHtml(q.id) + '" onclick="jumpToQuestionById(this.dataset.qid, true)">📖 Mở câu →</button>' +
+          '<button style="font-size:12px;padding:4px 10px;" data-qid="' + escapeHtml(q.id) + '" onclick="startEditMemoInView(this.dataset.qid)">' + (isEditing ? 'Đóng sửa' : '✏️ Sửa') + '</button>' +
+          '<button class="btn-danger" style="font-size:12px;padding:4px 10px;" data-qid="' + escapeHtml(q.id) + '" onclick="deleteMemoFromView(this.dataset.qid)">🗑️</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="memo-item-qpreview">' + escapeHtml(shortQ) + '</div>' +
+      (isEditing
+        ? '<div>' +
+            '<textarea id="memoEditTa_' + escapeHtml(q.id) + '" style="width:100%;min-height:80px;padding:9px;border-radius:10px;border:1.5px solid var(--orange);background:var(--surface-2);color:var(--navy);font-family:inherit;font-size:13.5px;">' + escapeHtml(m.text || '') + '</textarea>' +
+            '<div style="display:flex;gap:7px;margin-top:7px;">' +
+              '<button class="btn-orange" style="font-size:12.5px;padding:5px 14px;" data-qid="' + escapeHtml(q.id) + '" onclick="saveMemoFromView(this.dataset.qid)">💾 Lưu ghi chú</button>' +
+              '<button style="font-size:12.5px;padding:5px 12px;" data-qid="' + escapeHtml(q.id) + '" onclick="startEditMemoInView(this.dataset.qid)">Hủy</button>' +
+            '</div>' +
+          '</div>'
+        : '<div class="memo-note-display">' +
+            (m.text ? escapeHtml(m.text) : '<span class="memo-note-empty">⭐ Đã đánh dấu ôn tiếp (bấm "✏️ Sửa" nếu muốn thêm ghi chú)</span>') +
+          '</div>'
+      ) +
+    '</div>';
+  }).join('');
+}
+
+/* ================= PER-ITEM VI & FURIGANA + STRIKETHROUGH ================= */
+function isItemFuriOn(key) { return !!itemFuriMap[key]; }
+function isItemViOn(key) { return !!itemViMap[key]; }
 
 function toggleItemFuri(key) {
   itemFuriMap[key] = !itemFuriMap[key];
@@ -2327,11 +3187,12 @@ function renderNav() {
   nav.innerHTML = filteredQuestions.map((q, idx) => {
     let cls = 'q-dot';
     if (idx === currentIndex) cls += ' current';
+    if (hasQuestionMemo(q.id)) cls += ' has-memo';
     const picked = userData.answers[q.id];
     if (isAnsweredComplete(q, picked)) {
       cls += isQuestionCorrect(q, picked) ? ' answered-ok' : ' answered-bad';
     }
-    return '<button class="' + cls + '" onclick="jumpTo(' + idx + ')">' + (idx + 1) + '</button>';
+    return '<button class="' + cls + '" onclick="jumpTo(' + idx + ')" title="Câu ' + (idx + 1) + (hasQuestionMemo(q.id) ? ' (Có Memo)' : '') + '">' + (idx + 1) + '</button>';
   }).join('');
 }
 
@@ -2341,6 +3202,7 @@ function renderCurrentQuestion() {
   if (!filteredQuestions.length) {
     qArea.innerHTML = '<div class="card">Không có câu hỏi nào khớp với bộ lọc đang chọn.</div>';
     rArea.innerHTML = '';
+    updateCountdownUI();
     updateGeminiContextChip();
     return;
   }
@@ -2358,6 +3220,10 @@ function renderCurrentQuestion() {
   const allKeys = getAllKeysForQuestion(q);
   const allFuriOn = allKeys.every(k => !!itemFuriMap[k]);
   const allViOn = allKeys.every(k => !!itemViMap[k]);
+
+  const savedMemo = (userData.memos && userData.memos[q.id]) ? userData.memos[q.id] : null;
+  const showMemoBox = !!savedMemo || (memoPanelOpenQId === q.id);
+  const accOwnerLabel = currentUser ? (currentUser.displayName || currentUser.username) : 'Khách';
 
   let optionsHtml = (q.options || []).map((opt, idx) => {
     const optKey = 'q_' + q.id + '_opt_' + idx;
@@ -2404,11 +3270,29 @@ function renderCurrentQuestion() {
     return '<button type="button" class="quick-num' + pCls + '" onclick="selectOption(' + idx + ')">' + (idx + 1) + '</button>';
   }).join('');
 
+  const memoBoxHtml = showMemoBox
+    ? '<div class="q-memo-box" id="qMemoBox">' +
+        '<div class="q-memo-head">' +
+          '<span>📝 Memo &amp; Ghi chép câu này (riêng tài khoản: ' + escapeHtml(accOwnerLabel) + ')</span>' +
+          '<span id="qMemoStatus" class="q-memo-status">' + (savedMemo ? ('✓ Đã lưu lúc ' + formatTimeStampVN(savedMemo.updatedAt)) : 'Chưa lưu vào sổ Memo') + '</span>' +
+        '</div>' +
+        '<textarea id="qMemoTextarea" placeholder="Ghi chú mẹo nhớ, công thức, từ vựng khó hoặc để trống rồi bấm Lưu để đánh dấu câu cần ôn tiếp..." onblur="onMemoTextareaBlur()">' + escapeHtml(savedMemo ? savedMemo.text : '') + '</textarea>' +
+        '<div class="q-memo-actions">' +
+          '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn-orange" style="font-size:12.5px;padding:5px 14px;" onclick="saveCurrentQuestionMemo(false)">💾 ' + (savedMemo ? 'Cập nhật Memo' : 'Lưu vào Memo') + '</button>' +
+            (savedMemo ? '<button type="button" class="btn-danger" style="font-size:12px;padding:5px 11px;" onclick="removeCurrentQuestionMemo()">🗑️ Xóa Memo</button>' : '') +
+          '</div>' +
+          '<button type="button" style="font-size:12px;padding:4px 11px;" onclick="openMemoView()">📖 Xem mục Memo (' + getMemoQuestions('ALL').length + ')</button>' +
+        '</div>' +
+      '</div>'
+    : '';
+
   qArea.innerHTML =
     '<div class="card">' +
       '<div class="q-meta">' +
         '<div><b>Câu ' + (currentIndex + 1) + '/' + filteredQuestions.length + '</b> — ' + escapeHtml(q.meta) + (isMulti ? ' <span class="status-pill">Chọn ' + q.multiSelect + ' đáp án</span>' : '') + '</div>' +
         '<div class="mini-toggles">' +
+          '<button type="button" class="mini-btn memo-chip ' + (savedMemo ? 'saved' : '') + '" onclick="toggleQuestionMemoPanel()" title="Lưu vào sổ Memo & viết ghi chép riêng">' + (savedMemo ? '📝 Đã lưu Memo' : '📝 Memo') + '</button>' +
           '<button type="button" class="mini-btn ' + (stemViOn ? 'on' : '') + '" data-k="' + escapeHtml(stemKey) + '" onclick="toggleItemVi(this.dataset.k)">VI</button>' +
           '<button type="button" class="mini-btn ' + (stemFuriOn ? 'on' : '') + '" data-k="' + escapeHtml(stemKey) + '" onclick="toggleItemFuri(this.dataset.k)">ふり</button>' +
           '<button type="button" class="mini-btn ai-chip" onclick="askGeminiQuick(\'Giải thích thật dễ hiểu câu hỏi này giúp tôi: vì sao đáp án đúng là đúng, các đáp án khác sai ở đâu?\')">✨ Hỏi AI</button>' +
@@ -2426,8 +3310,10 @@ function renderCurrentQuestion() {
       '</div>' +
       '<div class="options">' + optionsHtml + '</div>' +
       '<div class="quick-bar">' + quickBtns + '</div>' +
+      memoBoxHtml +
     '</div>';
 
+  updateCountdownUI();
   updateGeminiContextChip();
 
   if (!isAnswered) {
@@ -2494,7 +3380,6 @@ function selectOption(optIdx) {
   const q = filteredQuestions[currentIndex];
   if (!q) return;
 
-  // Un-strike the option if the user chooses its number
   if (userData.strikes[q.id] && userData.strikes[q.id][optIdx]) {
     delete userData.strikes[q.id][optIdx];
   }
@@ -2542,6 +3427,7 @@ function selectOption(optIdx) {
 
 function jumpTo(idx) {
   currentIndex = idx;
+  memoPanelOpenQId = null;
   renderNav();
   renderCurrentQuestion();
   scrollToQuestion();
@@ -2550,6 +3436,7 @@ function jumpTo(idx) {
 function goStep(delta) {
   if (!filteredQuestions.length) return;
   currentIndex = (currentIndex + delta + filteredQuestions.length) % filteredQuestions.length;
+  memoPanelOpenQId = null;
   renderNav();
   renderCurrentQuestion();
   scrollToQuestion();
@@ -2557,7 +3444,7 @@ function goStep(delta) {
 
 function resetCurrentCourseProgress() {
   if (!filteredQuestions.length) return;
-  if (!confirm('Xóa trạng thái đã chọn của ' + filteredQuestions.length + ' câu đang lọc để làm lại? (Lịch sử thành tích theo ngày vẫn được giữ nguyên)')) return;
+  if (!confirm('Xóa trạng thái đã chọn của ' + filteredQuestions.length + ' câu đang lọc để làm lại? (Lịch sử thành tích theo ngày và sổ Memo vẫn được giữ nguyên)')) return;
   filteredQuestions.forEach(q => {
     delete userData.answers[q.id];
     delete userData.strikes[q.id];
@@ -2568,30 +3455,38 @@ function resetCurrentCourseProgress() {
   renderCurrentQuestion();
 }
 
-/* ================= PERSONAL PROFILE, EXAM COUNTDOWN & ANALYTICS (REQ 5 & 6) ================= */
+/* ================= PERSONAL PROFILE, PER-EXAM COUNTDOWN & ANALYTICS ================= */
 function openProfileView(section) {
-  onlyWrongMode = false;
-  showExamEditor = (section === 'exam');
+  reviewMode = 'normal';
   setActiveNavTab('profile');
   renderProfileView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (section === 'exam') {
+    setTimeout(() => {
+      const el = document.getElementById('profileExamScheduleCard');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
 }
 
-function toggleExamEditor() {
-  showExamEditor = !showExamEditor;
+function saveDailyGoalFromProfile() {
+  const inp = document.getElementById('inpProfileDailyGoal');
+  const val = Math.max(1, Math.min(200, parseInt(inp ? inp.value : 20, 10) || 20));
+  userData.dailyGoal = val;
+  saveUserData();
   renderProfileView();
 }
 
-function saveExamGoalSettings() {
-  const name = (document.getElementById('inpExamName').value || '').trim() || 'Kỳ thi mục tiêu';
-  const dt = document.getElementById('inpExamDate').value;
-  const goal = Math.max(1, Math.min(200, parseInt(document.getElementById('inpDailyGoal').value, 10) || 20));
-  userData.examName = name;
-  if (dt) userData.examDate = dt;
-  userData.dailyGoal = goal;
+function saveSingleCourseExamDate(courseName, idx) {
+  const dateInp = document.getElementById('profExamDate_' + idx);
+  const nameInp = document.getElementById('profExamName_' + idx);
+  if (!userData.examDates || typeof userData.examDates !== 'object') userData.examDates = {};
+  userData.examDates[courseName] = {
+    name: (nameInp && nameInp.value.trim()) || courseName,
+    date: (dateInp && dateInp.value) || ''
+  };
   saveUserData();
-  showExamEditor = false;
-  updateAccountUI();
+  updateCountdownUI();
   renderProfileView();
 }
 
@@ -2607,7 +3502,6 @@ function computeStudyStreak(logs) {
   const d = new Date();
   let key = getLocalDateKey(d);
   if (!daysSet.has(key)) {
-    // Check yesterday so streak isn't zeroed before studying today
     d.setDate(d.getDate() - 1);
     key = getLocalDateKey(d);
     if (!daysSet.has(key)) return 0;
@@ -2623,7 +3517,7 @@ function computeStudyStreak(logs) {
 function exportPersonalHistory() {
   const uname = getActiveUsernameKey();
   const payload = {
-    version: 1,
+    version: 2,
     username: uname,
     exportedAt: new Date().toISOString(),
     data: userData
@@ -2631,7 +3525,7 @@ function exportPersonalHistory() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'lich_su_' + uname + '.json';
+  a.download = 'lich_su_memo_' + uname + '.json';
   a.click();
 }
 
@@ -2649,7 +3543,7 @@ function importPersonalHistory(ev) {
       updateAccountUI();
       updateGlobalStats();
       renderProfileView();
-      alert('Đã khôi phục lịch sử học tập thành công!');
+      alert('Đã khôi phục lịch sử, ngày thi và sổ Memo thành công!');
     } catch (err) {
       alert('Lỗi nhập lịch sử: ' + err.message);
     }
@@ -2660,14 +3554,10 @@ function importPersonalHistory(ev) {
 
 function clearAccountHistoryAll() {
   const uname = currentUser ? (currentUser.displayName || currentUser.username) : 'Khách';
-  if (!confirm('Xóa TOÀN BỘ lịch sử học tập và kết quả của tài khoản "' + uname + '"? Hành động này không thể hoàn tác.')) return;
-  const keepExamName = userData.examName;
-  const keepExamDate = userData.examDate;
-  const keepGoal = userData.dailyGoal;
-  userData = getDefaultUserData();
-  userData.examName = keepExamName;
-  userData.examDate = keepExamDate;
-  userData.dailyGoal = keepGoal;
+  if (!confirm('Xóa TOÀN BỘ lịch sử làm bài của tài khoản "' + uname + '"? (Lịch ngày thi và sổ Memo vẫn được giữ lại)')) return;
+  userData.answers = {};
+  userData.strikes = {};
+  userData.logs = [];
   saveUserData();
   updateAccountUI();
   updateGlobalStats();
@@ -2683,7 +3573,6 @@ function renderProfileView() {
   const roleLabel = currentUser ? (isAdmin ? 'Quản trị viên' : 'Tài khoản cá nhân') : 'Khách';
   const initial = dispName.trim().charAt(0).toUpperCase();
 
-  // Overall stats from current answers
   const totalQ = enrichedQuestions.length;
   let doneTotal = 0, okTotal = 0, badTotal = 0;
   enrichedQuestions.forEach(q => {
@@ -2696,8 +3585,8 @@ function renderProfileView() {
   });
   const accPct = doneTotal ? Math.round((okTotal / doneTotal) * 100) : 0;
   const covPct = totalQ ? Math.round((doneTotal / totalQ) * 100) : 0;
+  const memoCount = getMemoQuestions('ALL').length;
 
-  // Today & Streak
   const todayKey = getLocalDateKey();
   const todayLogs = userData.logs.filter(l => l.date === todayKey);
   const todayOk = todayLogs.filter(l => l.ok).length;
@@ -2705,14 +3594,27 @@ function renderProfileView() {
   const goalPct = Math.min(100, Math.round((todayLogs.length / goal) * 100));
   const streak = computeStudyStreak(userData.logs);
 
-  // Countdown
-  const daysLeft = getDaysUntilExam(userData.examDate);
-  let cdMain = 'Chưa đặt ngày thi';
-  if (daysLeft !== null) {
-    if (daysLeft > 0) cdMain = 'Còn ' + daysLeft + ' ngày';
-    else if (daysLeft === 0) cdMain = 'Hôm nay là ngày thi!';
-    else cdMain = 'Đã qua ' + Math.abs(daysLeft) + ' ngày';
-  }
+  const nearestCourse = getNearestExamCourse();
+  const nearestInfo = getCourseExamInfo(nearestCourse);
+  const nearestDays = getDaysUntilExam(nearestInfo.date);
+
+  // Per-exam schedule rows
+  const allCourses = getAllCourseNames();
+  const examRowsHtml = allCourses.map((c, idx) => {
+    const ci = getCourseExamInfo(c);
+    const cd = getDaysUntilExam(ci.date);
+    return '<div class="exam-sched-row">' +
+      '<div style="flex:1;min-width:210px;">' +
+        '<div style="font-weight:800;font-size:14px;color:var(--navy);">' + escapeHtml(c) + ' <span class="status-pill">⏳ ' + escapeHtml(formatCountdownBadge(cd)) + '</span></div>' +
+        '<input id="profExamName_' + idx + '" style="margin-top:6px;width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--card-bg);color:var(--navy);font-size:12.5px;" value="' + escapeHtml(ci.name) + '" placeholder="Tên kỳ thi">' +
+      '</div>' +
+      '<div class="exam-sched-inputs">' +
+        '<input id="profExamDate_' + idx + '" type="date" value="' + escapeHtml(ci.date || '') + '">' +
+        '<button class="btn-orange" style="font-size:12px;padding:5px 12px;" data-course="' + escapeHtml(c) + '" onclick="saveSingleCourseExamDate(this.dataset.course, ' + idx + ')">Lưu</button>' +
+        '<button style="font-size:12px;padding:5px 10px;" data-course="' + escapeHtml(c) + '" onclick="enterCourse(this.dataset.course)">Vào ôn →</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 
   // Category weakness analysis
   const catMap = new Map();
@@ -2734,7 +3636,6 @@ function renderProfileView() {
     ...s,
     pct: s.done ? Math.round((s.ok / s.done) * 100) : -1
   }));
-  // Sort: attempted weakest first, then unattempted
   catStats.sort((a, b) => {
     if (a.done === 0 && b.done === 0) return b.total - a.total;
     if (a.done === 0) return 1;
@@ -2747,10 +3648,10 @@ function renderProfileView() {
   const weakCats = attemptedCats.filter(c => c.pct < 75);
   let adviceHtml = '';
   if (!doneTotal) {
-    adviceHtml = '🌱 Bạn chưa làm câu nào trên tài khoản này. Hãy chọn một khóa học và làm thử <b>' + goal + ' câu hôm nay</b> để hệ thống bắt đầu phân tích điểm yếu cho bạn!';
+    adviceHtml = '🌱 Bạn chưa làm câu nào trên tài khoản này. Hãy chọn một kỳ thi và làm thử <b>' + goal + ' câu hôm nay</b> để hệ thống bắt đầu phân tích điểm yếu cho bạn!';
   } else if (weakCats.length > 0) {
     const topWeak = weakCats.slice(0, 2).map(w => '<b>' + escapeHtml(w.category) + '</b> (' + w.pct + '% đúng, ' + w.bad + ' câu sai)').join(' và ');
-    adviceHtml = '📌 <b>Điểm cần cải thiện ưu tiên:</b> Bạn nên tập trung ôn lại ' + topWeak + '. Tổng cộng bạn đang có <b>' + badTotal + ' câu sai</b> có thể bấm ôn lại ngay bên dưới.';
+    adviceHtml = '📌 <b>Điểm cần cải thiện ưu tiên:</b> Bạn nên tập trung ôn lại ' + topWeak + '. Tổng cộng bạn đang có <b>' + badTotal + ' câu sai</b> và <b>' + memoCount + ' câu Memo</b> để ôn lại.';
   } else {
     const untouched = catStats.filter(c => c.done === 0);
     adviceHtml = '🏆 <b>Phong độ rất tốt!</b> Các môn đã làm đều đạt từ 75% trở lên (' + accPct + '% tổng thể).' +
@@ -2780,7 +3681,7 @@ function renderProfileView() {
     '</div>';
   }).join('');
 
-  // Daily breakdown (aggregate logs by date)
+  // Daily breakdown
   const dailyMap = new Map();
   userData.logs.forEach(l => {
     const dk = l.date || 'Khác';
@@ -2791,7 +3692,6 @@ function renderProfileView() {
     else row.bad++;
   });
 
-  // 14-day chart
   const last14 = [];
   for (let i = 13; i >= 0; i--) {
     const dt = new Date();
@@ -2829,7 +3729,6 @@ function renderProfileView() {
       '</tbody></table></div>'
     : '<div style="font-size:13.5px;color:var(--muted);padding:10px 0;">Chưa có nhật ký học tập theo ngày. Khi bạn chọn đáp án, hệ thống sẽ tự ghi nhận thành tích từng ngày tại đây.</div>';
 
-  // Detailed attempt history
   const reversedLogs = userData.logs.slice().reverse();
   const filteredLogs = reversedLogs.filter(l => {
     if (profileHistFilter === 'BAD') return !l.ok;
@@ -2846,7 +3745,7 @@ function renderProfileView() {
               '<div style="font-size:11.8px;color:var(--muted);">' + formatTimeStampVN(l.ts) + ' • ' + escapeHtml(l.category || '') + ' (' + escapeHtml(l.year || '') + ')</div>' +
             '</div>' +
           '</div>' +
-          '<button style="font-size:12px;padding:4px 11px;" data-qid="' + escapeHtml(l.qId) + '" onclick="jumpToQuestionById(this.dataset.qid)">Mở câu này →</button>' +
+          '<button style="font-size:12px;padding:4px 11px;" data-qid="' + escapeHtml(l.qId) + '" onclick="jumpToQuestionById(this.dataset.qid, false)">Mở câu này →</button>' +
         '</div>'
       ).join('')
     : '<div style="font-size:13.5px;color:var(--muted);padding:10px 0;">Chưa có bản ghi nào khớp với bộ lọc.</div>';
@@ -2859,33 +3758,19 @@ function renderProfileView() {
           '<div style="font-size:20px;font-weight:900;color:var(--navy);">' + escapeHtml(dispName) + '</div>' +
           '<div style="font-size:13px;color:var(--muted);">' + escapeHtml(uname) + ' • <span class="status-pill">' + roleLabel + '</span></div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-            '<button onclick="toggleExamEditor()" style="font-size:12px;padding:4px 11px;">✏️ Đổi ngày thi &amp; Mục tiêu</button>' +
-            '<button onclick="exportPersonalHistory()" style="font-size:12px;padding:4px 11px;">💾 Sao lưu lịch sử</button>' +
+            '<button onclick="openMemoView()" style="font-size:12px;padding:4px 11px;">📝 Sổ Memo (' + memoCount + ')</button>' +
+            '<button onclick="exportPersonalHistory()" style="font-size:12px;padding:4px 11px;">💾 Sao lưu dữ liệu</button>' +
             '<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card-bg);color:var(--navy-soft);font-size:12px;font-weight:600;cursor:pointer;margin:0;">' +
-              '📂 Nạp lịch sử<input type="file" accept=".json" style="display:none;" onchange="importPersonalHistory(event)">' +
+              '📂 Nạp sao lưu<input type="file" accept=".json" style="display:none;" onchange="importPersonalHistory(event)">' +
             '</label>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="countdown-card">' +
-        '<div style="font-size:11.5px;font-weight:800;opacity:0.9;text-transform:uppercase;letter-spacing:0.4px;">Đếm ngược ngày thi</div>' +
-        '<div class="countdown-days">' + escapeHtml(cdMain) + '</div>' +
-        '<div class="countdown-sub">' + escapeHtml(userData.examName || '') + ' • ' + formatDateVN(userData.examDate) + '</div>' +
+        '<div style="font-size:11.5px;font-weight:800;opacity:0.9;text-transform:uppercase;letter-spacing:0.4px;">Kỳ thi gần nhất</div>' +
+        '<div class="countdown-days">' + escapeHtml(formatCountdownBadge(nearestDays)) + '</div>' +
+        '<div class="countdown-sub">' + escapeHtml(nearestInfo.name) + ' • ' + formatDateVN(nearestInfo.date) + '</div>' +
       '</div>' +
-      (showExamEditor
-        ? '<div class="inline-edit-box">' +
-            '<div style="font-weight:800;font-size:14px;margin-bottom:10px;">Cài đặt ngày thi &amp; mục tiêu cho tài khoản này</div>' +
-            '<div class="inline-edit-grid">' +
-              '<div class="form-group"><label>Tên kỳ thi</label><input id="inpExamName" value="' + escapeHtml(userData.examName || '') + '"></div>' +
-              '<div class="form-group"><label>Ngày thi mục tiêu</label><input id="inpExamDate" type="date" value="' + escapeHtml(userData.examDate || '2027-09-05') + '"></div>' +
-              '<div class="form-group"><label>Mục tiêu số câu / ngày</label><input id="inpDailyGoal" type="number" min="1" max="200" value="' + goal + '"></div>' +
-            '</div>' +
-            '<div style="display:flex;gap:8px;margin-top:6px;">' +
-              '<button class="btn-orange" onclick="saveExamGoalSettings()">Lưu cài đặt</button>' +
-              '<button onclick="toggleExamEditor()">Hủy</button>' +
-            '</div>' +
-          '</div>'
-        : '') +
     '</div>' +
 
     '<div class="kpi-grid">' +
@@ -2903,14 +3788,26 @@ function renderProfileView() {
       '<div class="kpi-box">' +
         '<div class="kpi-label">Hôm nay (' + formatDateVN(todayKey) + ')</div>' +
         '<div class="kpi-value">' + todayLogs.length + ' <span style="font-size:14px;color:var(--muted);font-weight:600;">/ ' + goal + '</span></div>' +
-        '<div class="kpi-note">Đúng hôm nay: ' + todayOk + '/' + todayLogs.length + '</div>' +
+        '<div class="kpi-note">Đúng hôm nay: ' + todayOk + '/' + todayLogs.length + ' • 🔥 ' + streak + ' ngày</div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + goalPct + '%;background:#10b981;"></div></div>' +
       '</div>' +
-      '<div class="kpi-box">' +
-        '<div class="kpi-label">Chuỗi ngày học liên tiếp</div>' +
-        '<div class="kpi-value">🔥 ' + streak + ' ngày</div>' +
-        '<div class="kpi-note">Tổng lượt làm: ' + userData.logs.length + '</div>' +
+      '<div class="kpi-box" style="cursor:pointer;" onclick="openMemoView()">' +
+        '<div class="kpi-label">Sổ Memo cá nhân</div>' +
+        '<div class="kpi-value">📝 ' + memoCount + ' câu</div>' +
+        '<div class="kpi-note" style="color:var(--orange-dark);font-weight:700;">Bấm để xem &amp; ôn tập →</div>' +
       '</div>' +
+    '</div>' +
+
+    '<div id="profileExamScheduleCard" class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+        '<div style="font-size:16.5px;font-weight:800;">📅 Lịch thi &amp; Đếm ngược riêng từng kỳ thi</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;">' +
+          '<label for="inpProfileDailyGoal" style="color:var(--muted);font-weight:700;">Mục tiêu/ngày:</label>' +
+          '<input id="inpProfileDailyGoal" type="number" min="1" max="200" value="' + goal + '" style="width:66px;padding:4px 7px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--navy);font-weight:700;">' +
+          '<button style="font-size:12px;padding:4px 10px;" onclick="saveDailyGoalFromProfile()">Lưu</button>' +
+        '</div>' +
+      '</div>' +
+      examRowsHtml +
     '</div>' +
 
     '<div class="card">' +
@@ -2923,7 +3820,7 @@ function renderProfileView() {
     '</div>' +
 
     '<div class="card">' +
-      '<div style="font-size:16.5px;font-weight:800;margin-bottom:10px;">📅 Thành tích học tập từng ngày (14 ngày gần nhất)</div>' +
+      '<div style="font-size:16.5px;font-weight:800;margin-bottom:10px;">📊 Thành tích học tập từng ngày (14 ngày gần nhất)</div>' +
       '<div class="chart-14d">' + chart14Html + '</div>' +
       dailyTableHtml +
     '</div>' +
@@ -3034,7 +3931,7 @@ function renderAdminAccountList() {
 
 function deleteUserAccount(u) {
   if (u === 'admin') return;
-  if (!confirm('Xóa tài khoản @' + u + ' và toàn bộ lịch sử học tập của tài khoản này trên máy?')) return;
+  if (!confirm('Xóa tài khoản @' + u + ' và toàn bộ lịch sử/Memo của tài khoản này trên máy?')) return;
   accounts = accounts.filter(a => a.username !== u);
   saveAccounts();
   try { localStorage.removeItem(USER_DATA_PREFIX + u); } catch (e) {}
@@ -3049,6 +3946,7 @@ function deleteQ(id) {
   renderAdminQList();
   if (activeView === 'study') { renderFilterPills(); applyCourseFilter(); }
   else if (activeView === 'profile') { renderProfileView(); }
+  else if (activeView === 'memo') { renderMemoView(); }
   else { renderHomeCourses(); updateGlobalStats(); }
 }
 
